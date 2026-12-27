@@ -143,7 +143,7 @@ main.playing{background:#0a0607}
 .playing .hand.two{padding-top:12px;padding-bottom:4px}.playing .hand.two+.hand.two{margin-top:calc(var(--ch)*-.3);padding-bottom:12px;position:relative}
 .playing .hand.two .card{height:calc(var(--ch)*.9)}
 @media(prefers-reduced-motion:reduce){.pile .new{animation:none}}
-.sum{display:flex;flex-direction:column;justify-content:center;padding:24px}.sum h1{font-size:40px}
+.sum{display:flex;flex-direction:column;justify-content:safe center;padding:24px}.sum h1{font-size:40px}
 .totals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 12px}.totals div{border:1px solid #d9ae5544;border-radius:18px;padding:16px 6px;background:#150c0e}.totals div.bidder{border:2px solid var(--gold)}
 .sum .totals h2{display:block;margin:0;font-size:20px}.totals b{display:block;font:56px/1.2 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums}.totals span{font-size:14px;color:#cdbfa8}
 .sum p.fine{font-size:14px;color:#cdbfa8;min-height:20px}.sumfoot{margin-top:20px}
@@ -160,6 +160,83 @@ li{flex-wrap:wrap}li b{margin-left:auto;overflow-wrap:anywhere}
 .playing button.card.c9,.card.c9{background:linear-gradient(160deg,#cdeeff,#89cff0);color:#007a80;border:2px solid #fff}
 .fan b.rookface:nth-child(2){background:linear-gradient(160deg,#cdeeff,#89cff0)!important;color:#007a80}
 .bird{display:block;width:1.25em;height:1.25em}.ix .bird{margin:-1px auto 0}.mid .bird{width:1.1em;height:1.1em}.playing .card.c9 .mid{margin-top:46%;margin-left:12%}.playing button.card.c9 .ix small{color:#004f54}
+.games button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;padding:14px 4px}.games i{font:26px/1 Georgia,serif}.games .bird{width:26px;height:26px}
+.card.sp,.playing button.card.sp{background:linear-gradient(160deg,#fff,#f1ece2);color:#0b0b0d;border:1px solid #b9b0a2}.card.sp.red,.playing button.card.sp.red{color:#c8001a}
+.playing .card.sp .ix small,.playing .spot .card.sp .ix small,.playing .hand:not(.wide) .card.sp .ix small{font:calc(var(--cw)*.3)/1 Georgia,"DejaVu Sans",serif;margin-top:0}
+.playing .card.sp .mid{font:calc(var(--cw)*.62)/1 Georgia,"DejaVu Sans",serif;margin:32% 0 0 14%}
+.took span{display:flex;justify-content:center;gap:16px}.took b{font-variant-numeric:tabular-nums}.trump.took{background:#111;border-color:var(--gold)}
+.playing .row.spbids{grid-template-columns:repeat(7,1fr)}.playing .row.spbids button{padding:9px 0}
+.sptotals p{margin:4px 0 0;font-size:14px}.sptotals span+p{margin-top:12px}
+.scores .sptable td:nth-child(n+2),.scores .sptable th:nth-child(n+2){text-align:center}
+.playing .row.spbids .double{grid-column:span 2}
+.say.raised{color:#ffe29a}
+.modes{display:grid;grid-template-columns:1fr 1fr}.modes button{font-size:14.500px}.plate.foe2 i{background:#1f6f86}
+/* Five players */
+.table.five{--cw:min(16vw,9.5vh,88px);--ch:calc(var(--cw)*1.45)}
+.five .s1,.five .s4{top:auto;bottom:6px;transform:none;width:74px}.five .s1{left:4px}.five .s4{right:4px}
+.five .s2{top:8px;left:26%;right:auto;transform:translateX(-50%)}.five .s3{top:8px;left:74%;right:auto;transform:translateX(-50%);width:auto}
+.five .s4 .plate{flex-direction:column;gap:2px;padding:4px 6px;border-radius:16px;max-width:74px;box-sizing:border-box;font-size:12px}
+.five .s3 .plate{flex-direction:row;gap:6px;padding:3px 10px 3px 3px;border-radius:22px;max-width:none;font-size:13px}
+.five .s2 .plate i,.five .s3 .plate i{display:none}.five .s2 .plate,.five .s3 .plate{padding-left:10px}
+.nm{overflow:hidden;text-overflow:ellipsis;max-width:62px}.pts{color:#e9c675;font-size:12px}.dock .nm{max-width:150px}
+.five .backs i{width:18px;height:26px;margin-left:-15px}.five .s3 .backs{flex-direction:row}.five .s3 .backs i{width:18px;height:26px;margin:0 0 0 -15px}.five .s2 .backs i:first-child,.five .s3 .backs i:first-child{margin:0}
+.five .s4 .backs{flex-direction:column}.five .s1 .backs i,.five .s4 .backs i{width:26px;height:18px;margin:-15px 0 0}.five .s1 .backs i:first-child,.five .s4 .backs i:first-child{margin:0}
+.five .spot{top:60%}.five .p0{transform:translate(0,calc(var(--ch)*.55))}.five .p1{transform:translate(calc(var(--cw)*-1.02),calc(var(--ch)*.16)) rotate(-6deg)}.five .p2{transform:translate(calc(var(--cw)*-.53),calc(var(--ch)*-.5)) rotate(-3deg)}.five .p3{transform:translate(calc(var(--cw)*.53),calc(var(--ch)*-.5)) rotate(3deg)}.five .p4{transform:translate(calc(var(--cw)*1.02),calc(var(--ch)*.16)) rotate(6deg)}
+.five .p2.fly{animation-name:f5a}.five .p3.fly{animation-name:f5b}.five .p4.fly{animation-name:f3}
+@keyframes f5a{from{transform:translate(-120px,-200px)}}@keyframes f5b{from{transform:translate(120px,-200px)}}
+.five .sweep.to2{animation-name:w5a}.five .sweep.to3{animation-name:w5b}.five .sweep.to4{animation-name:w3}
+@keyframes w5a{to{transform:translate(-120px,-200px) scale(.6);opacity:0}}@keyframes w5b{to{transform:translate(120px,-200px) scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.five .fly,.five .sweep{animation:none}}
+.table.six{--cw:min(14vw,8.8vh,78px);--ch:calc(var(--cw)*1.45)}
+.six .s5{bottom:6px;right:4px;width:74px}.six .s2{left:27%}.six .s3{left:50%}.six .s4{top:8px;bottom:auto;left:73%;right:auto;transform:translateX(-50%);width:auto}
+.six .seat .plate{flex-direction:column;gap:2px;padding:4px 6px;border-radius:16px;max-width:74px;box-sizing:border-box;font-size:12px}.six .s2 .plate i,.six .s3 .plate i,.six .s4 .plate i{display:flex}.six .seat .plate em{font-size:16px}
+.six .s4 .backs{flex-direction:row}.six .s4 .backs i{width:18px;height:26px;margin:0 0 0 -15px}.six .s5 .backs{flex-direction:column}.six .s5 .backs i{width:26px;height:18px;margin:-15px 0 0}.six .s4 .backs i:first-child,.six .s5 .backs i:first-child{margin:0}
+.six .spot{top:67%}.six .p0{transform:translate(0,calc(var(--ch)*.52))}.six .p1{transform:translate(calc(var(--cw)*-1.04),calc(var(--ch)*.4)) rotate(-4deg)}.six .p2{transform:translate(calc(var(--cw)*-1.04),calc(var(--ch)*-.6)) rotate(-4deg)}.six .p3{transform:translate(0,calc(var(--ch)*-.52))}.six .p4{transform:translate(calc(var(--cw)*1.04),calc(var(--ch)*-.6)) rotate(4deg)}.six .p5{transform:translate(calc(var(--cw)*1.04),calc(var(--ch)*.4)) rotate(4deg)}
+.six .p3.fly{animation-name:f2}.six .p4.fly{animation-name:f5b}.six .p5.fly{animation-name:f3}
+.six .sweep.to3{animation-name:w2}.six .sweep.to4{animation-name:w5b}.six .sweep.to5{animation-name:w3}
+.ranks{display:grid;gap:8px;margin:20px 0 4px;text-align:left}.ranks>div{display:flex;align-items:center;gap:12px;border:1px solid #d9ae5544;border-radius:14px;background:#150c0e;padding:8px 14px}.ranks>div.bidder{border:2px solid var(--gold)}
+.ranks i{font:900 20px "Playfair Display",Georgia,serif;color:#e9c675;width:16px}.ranks span{flex:1;min-width:0;overflow-wrap:anywhere}.ranks small{display:block;font:500 13px Figtree,system-ui,sans-serif;color:#cdbfa8}.ranks small.wentset{color:#ff8f7d}.ranks strong{font:900 26px/1.1 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;text-align:right}
+.scores .fivetable{font-size:14px;table-layout:fixed}.scores .fivetable th{font-size:12px;overflow:hidden;text-overflow:ellipsis;text-align:center}
+/* Six seats evenly around the circle, partners straight across */
+.table.six::before{inset:34px 40px}
+.six .seat{width:74px}.six .s3{top:6px;left:50%;transform:translateX(-50%);width:74px}
+.six .s1,.six .s2{left:4px;right:auto}.six .s4,.six .s5{right:4px;left:auto;width:74px}
+.six .s2,.six .s4{top:29%;bottom:auto;transform:translateY(-50%)}.six .s1,.six .s5{top:75%;bottom:auto;transform:translateY(-50%)}
+.six .seat .backs{flex-direction:row}.six .seat .backs i{width:18px;height:26px;margin:0 0 0 -15px}.six .seat .backs i:first-child{margin:0}
+.six .p4.fly{animation-name:f3}.six .p2.fly{animation-name:f1}.six .sweep.to2{animation-name:w1}.six .sweep.to4{animation-name:w3}
+.six .spot{top:62%}
+/* Played cards form a ring, each in front of its player */
+.table.six{--cw:min(14vw,7.9vh,78px);--ch:calc(var(--cw)*1.45)}.six .spot{top:62%}
+.six .p0{transform:translate(0,calc(var(--ch)*.96))}.six .p3{transform:translate(0,calc(var(--ch)*-.96))}
+.six .p1{transform:translate(calc(var(--cw)*-1.2),calc(var(--ch)*.62)) rotate(20deg)}.six .p2{transform:translate(calc(var(--cw)*-1.2),calc(var(--ch)*-.62)) rotate(-20deg)}
+.six .p4{transform:translate(calc(var(--cw)*1.2),calc(var(--ch)*-.62)) rotate(20deg)}.six .p5{transform:translate(calc(var(--cw)*1.2),calc(var(--ch)*.62)) rotate(-20deg)}
+.table.five:not(.six) .spot{top:58%}
+.table.five:not(.six) .p0{transform:translate(0,calc(var(--ch)*.8))}
+.table.five:not(.six) .p1{transform:translate(calc(var(--cw)*-1.12),calc(var(--ch)*.2)) rotate(14deg)}.table.five:not(.six) .p4{transform:translate(calc(var(--cw)*1.12),calc(var(--ch)*.2)) rotate(-14deg)}
+.table.five:not(.six) .p2{transform:translate(calc(var(--cw)*-.66),calc(var(--ch)*-.66)) rotate(-20deg)}.table.five:not(.six) .p3{transform:translate(calc(var(--cw)*.66),calc(var(--ch)*-.66)) rotate(20deg)}
+.playing .hand .card.up[data-card]{transform:translateY(calc(var(--y,0px) - 34px)) rotate(var(--r,0deg));z-index:3;box-shadow:0 14px 12px #000a}
+.playing .hand .card.up.rise{animation:lift .16s ease-out}@keyframes lift{from{transform:translateY(calc(var(--y,0px) - 9px)) rotate(var(--r,0deg))}}
+@media(prefers-reduced-motion:reduce){.playing .hand .card.up.rise{animation:none}}
+/* Menu */
+.gold{color:#e9c675}.teal{color:#7fd3d6}.rose{color:#ff9a8c}
+main:not(.playing){padding:12px 20px 28px}
+.hero{text-align:center;padding:10px 0 2px}.hero h1{font-size:50px;line-height:1.1;margin:10px 0 0}
+.hero .fan b:last-child{font:32px/1 Georgia,"DejaVu Sans",serif}
+.hello{text-align:center;margin:6px 0 0;color:#cdbfa8}.hello b{color:#f7ecd9}.hello button{background:none;border:0;color:#7fd3d6;padding:8px 4px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;font:700 20px "Playfair Display",Georgia,serif;border-radius:18px;border:2px solid #d9ae5533;background:#170d0f;color:#cdbfa8}
+.tile i{width:40px;height:54px;border-radius:7px;display:flex;align-items:center;justify-content:center;font:30px/1 Georgia,"DejaVu Sans",serif;box-shadow:0 3px 8px #000a}.tile i.rooker{background:linear-gradient(160deg,#cdeeff,#89cff0);color:#007a80}.tile i.spades{background:linear-gradient(160deg,#fff,#efe9dd);color:#0b0b0d}.tile .bird{width:32px;height:32px}
+.tile.on{border-color:var(--gold);background:linear-gradient(#a01426,#560712);color:#fff}
+.picks{border-radius:16px;background:#170d0f;border:1px solid #d9ae5533}.pickrow{display:flex;align-items:center;justify-content:space-between;margin:0;padding:4px 6px 4px 16px;min-height:44px}.pickrow+.pickrow{border-top:1px solid #d9ae5526}
+.pickrow select{appearance:none;-webkit-appearance:none;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.500 6 6.500 11 1.500' fill='none' stroke='%23e9c675' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center/12px;color:#f7ecd9;font:700 16px Figtree,system-ui,sans-serif;text-align:right;text-align-last:right;padding:10px 32px 10px 8px;border-radius:12px}.pickrow select option{background:#170d0f;color:#f7ecd9}.pickrow select:focus-visible{outline:2px solid var(--gold)}
+.big.withfriends{border-color:#7fd3d688;color:#d9f5f5}.withfriends small{display:block;font-size:13px;color:#7fd3d6}.withfriends small:empty{display:none}
+.links{display:flex;justify-content:center;gap:28px;margin-top:10px}.links button{background:none;border:0;color:#cdbfa8;padding:12px 4px;font-size:15px}
+.pagetop{display:flex;align-items:center;gap:12px;margin-bottom:6px}.pagetop h1{font-size:30px;margin:8px 0}.pagetop h1.teal{color:#7fd3d6}.pagetop h1.rose{color:#ff9a8c}#back{width:44px;height:44px;padding:0 0 4px;border-radius:50%;font-size:28px;line-height:1}
+section h2.teal{color:#7fd3d6}section h2.rose{color:#ff9a8c}section h2.gold{color:#e9c675}section h2{font-size:20px}section>p{margin:8px 0 0;color:#cdbfa8}section{box-shadow:none;border-color:#d9ae5533;background:#170d0f}
+.card-rooker h2,.card-spades h2{display:flex;align-items:center;gap:8px}.card-rooker h2{color:#7fd3d6}.card-spades h2 i{font:24px/1 Georgia,"DejaVu Sans",serif}.card-rooker .bird{width:26px;height:26px}
+section>p.wl{font-size:17px;color:#cdbfa8}.wl b{font:900 34px "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;color:#f7ecd9;margin-right:4px}.wl b+b,.wl b:nth-of-type(2){margin-left:18px}
+dl{margin:10px 0 0}dl div{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #d9ae5526}dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}.fine{text-align:center;font-size:14px;color:#cdbfa8}
+.rules h2 small{display:block;font:500 15px Figtree,system-ui,sans-serif;color:#cdbfa8}.rules p{line-height:1.5}
+.hero{padding-top:4px}.hero .fan{height:68px}.hero .fan b{width:44px;height:62px;font-size:24px}.hero .bird{width:28px;height:28px}.hero h1{font-size:44px;margin-top:6px}.tiles{margin:10px 0 12px}.links{margin-top:4px}
 </style></head><body><main id="app"></main>
 <script>
 // Your Firebase Realtime Database address. This is the only setting.
@@ -188,7 +265,7 @@ const online=(()=>{
    }};
  }};
 })();
-const COL=['Red','Yellow','Green','Black'],CROW=999,AI=['Pip','Juniper','Moss','Bram'];
+const COL=['Red','Yellow','Green','Black'],CROW=999,AI=['Pip','Juniper','Moss','Bram','Hazel','Wren'];
 const col=c=>c==CROW?9:Math.floor(c/100),rank=c=>c%100,pts=c=>c==CROW?20:rank(c)==15?30:rank(c)==5?5:(rank(c)==10||rank(c)==14)?10:0;
 let S=null,me=0,ref=null,unsub=null,pick=[],timer,note='';
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -207,6 +284,7 @@ function arrange(h,t){
 }
 // True only if, from what this player can know, leading wins every remaining trick.
 function canClaim(s,p){
+ if(isSp(s))return spCanClaim(s,p);
  const h=s.hands[p],t=s.trump;
  if(s.phase!='play'||s.turn!=p||s.trick.length||h.length<2||!s.played)return false;
  const seen=new Set([...h,...s.played,...(s.bidder==p?s.nest:[])]),unseen=DECK.filter(c=>!seen.has(c));
@@ -215,6 +293,7 @@ function canClaim(s,p){
  return(out==0||top>=out)&&h.every(c=>eff(c,t)==t||above(c));
 }
 function deal(s){
+ if(isSp(s))return spDeal(s);
  s.log||=[];s.gid||=Math.random().toString(36).slice(2);
  let d=[CROW,15];for(let c=0;c<4;c++)for(let r=5;r<15;r++)d.push(c*100+r);
  for(let i=d.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}
@@ -232,6 +311,7 @@ function winner(s){let l=eff(s.trick[0].c,s.trump);return s.trick.reduce((a,b)=>
 const best=h=>[0,1,2,3].map(c=>[c,h.filter(x=>col(x)==c).reduce((n,x)=>n+4+rank(x),0)]).sort((a,b)=>b[1]-a[1])[0];
 
 function act(s,a){
+ if(isSp(s))return spAct(s,a);
  let p=s.turn;
  if(s.phase=='bid'){
   if(a.bid)(s.bids||=[])[p]=a.bid;
@@ -253,6 +333,7 @@ function act(s,a){
  }
 }
 function resolve(s){
+ if(isSp(s))return spResolve(s);
  let w=winner(s).p,team=w%2;
  if(s.cap)s.cap[team].push(...s.trick.map(x=>x.c).filter(pts));
  s.taken[team]+=s.trick.reduce((n,x)=>n+pts(x.c),0);s.trick=[];s.turn=w;s.phase='play';
@@ -341,6 +422,7 @@ function searchNest(s){
  return search(s,choices,p=>guess(s,p));
 }
 function bot(s){
+ if(isSp(s))return spBot(s);
  const p=s.turn,h=s.hands[p];
  if(s.level=='hard'&&s.phase!='bid')return s.phase=='play'?searchPlay(s):searchNest(s);
  if(s.phase=='bid'){
@@ -394,12 +476,14 @@ function bot(s){
  return{c:cheap(L)};
 }
 
+// The host's phone runs the computer players. It is seat 0 until that player leaves.
+const hostSeat=()=>S&&S.host||0,isHost=()=>me===hostSeat();
 let pending=null,writing=false;
 function save(){
- S.v=(S.v||0)+1;if(me==0&&S.code)S.away=[0,1,2,3].map(i=>!!away[i]);
- if(!S.code)set('solo',S.phase=='end'?'':JSON.stringify(S));
+ S.v=(S.v||0)+1;if(isHost()&&S.code)S.away=S.ids.map((_,i)=>!!away[i]);
+ if(!S.code)set(soloKey(S.game),S.phase=='end'?'':JSON.stringify(S));
  render();
- if(ref){pending={r:ref,s:JSON.stringify(S)};flush()}
+ if(ref){pending={r:ref,s:JSON.stringify(S),v:S.v};flush()}
 }
 // One write at a time, always the newest state, retried if it fails.
 async function flush(){
@@ -408,27 +492,47 @@ async function flush(){
   const job=pending;pending=null;
   try{await job.r.set({s:job.s});fails=0;if(note.startsWith('Couldn’t save')){note='';render()}}
   catch(e){
-   if(job.r!==ref)continue;
+   if(job.r!==ref||!S||job.v<S.v)continue;
    note='Couldn’t save your move. Trying again. Check your internet connection.';render();
    if(++fails<6){pending=pending||job;await new Promise(f=>setTimeout(f,700*fails))}
   }
  }
  writing=false;
 }
-function move(a){act(S,a);pick=[];save()}
+// First tap lifts a card, second tap plays it.
+let lifted=null,liftedAt=0;
+function move(a){act(S,a);pick=[];lifted=null;save()}
+// A phone that was asleep holds an old game, so it loads the newest one before doing anything.
+let syncing=false,refresh=null,beat=Date.now();
+function wake(){
+ if(!S||!S.code||!refresh||syncing)return;
+ syncing=true;clearTimeout(timer);
+ (async()=>{
+  while(refresh){try{await refresh();break}catch(e){await new Promise(f=>setTimeout(f,1500))}}
+  syncing=false;render();
+ })();
+}
+const slept=()=>{const gap=Date.now()-beat>6000;beat=Date.now();if(gap)wake();return gap||syncing};
+setInterval(slept,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+let toastTimer;
+function toast(text){note=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{if(note==text){note='';render()}},6000)}
 function tick(){
  clearTimeout(timer);
- if(!S||me!=0||['lobby','over','end'].includes(S.phase))return;
- if(S.phase=='trick')timer=setTimeout(()=>{resolve(S);save()},2700);
- else if(!S.seats[S.turn]||away[S.turn])timer=setTimeout(()=>move(canClaim(S,S.turn)?{claim:true}:bot(S)),400);
+ if(!S||(S.code&&syncing)||!isHost()||['lobby','over','end'].includes(S.phase))return;
+ if(S.phase=='trick')timer=setTimeout(()=>{if(S.code&&slept())return;resolve(S);save()},2700);
+ else if(!S.seats[S.turn]||away[S.turn])timer=setTimeout(()=>{if(S.code&&slept())return;move(canClaim(S,S.turn)?{claim:true}:bot(S))},400);
 }
-const fresh=()=>({phase:'lobby',seats:[name||'You',null,null,null],ids:[uid,null,null,null],score:[0,0],dealer:3,level});
+const fresh=()=>{
+ const sp=game=='spades',five=sp&&spMode=='five',six=sp&&spMode=='six',n=five?5:six?6:4,empty=Array(n-1).fill(null);
+ return{phase:'lobby',seats:[name||'You',...empty],ids:[uid,...empty],score:Array(five?5:six?3:2).fill(0),dealer:n-1,level,game,five,six,low:game=='spades'&&spMode=='club'};
+};
 function solo(){leave();S=fresh();me=0;deal(S);save()}
 // Everyone at a friend table checks in every few seconds. The host watches the friends, the friends watch the host.
 let away={},watch={},lastCheck=0,checking=false;
 const pingDoc=(db,code,id)=>db.doc('pings/'+code+'-'+id);
 async function checkIn(){
- if(checking||!S||!S.code||!ref||me<0)return;checking=true;
+ if(checking||syncing||!S||!S.code||!ref||me<0)return;checking=true;
  const r=ref,code=S.code;
  try{
   const db=await getDb();if(!db||ref!==r)return;
@@ -438,34 +542,50 @@ async function checkIn(){
   await pingDoc(db,code,uid).set({t:Date.now(),left:false});
   if(ref!==r)return;
   let changed=false,freed=false;
-  for(const i of me==0?[1,2,3]:[0]){
+  for(const i of S.ids.map((_,i)=>i).filter(i=>i!=me)){
    const id=S.ids[i];if(!id){delete watch[i];if(away[i]){delete away[i];changed=true}continue}
    const snap=await pingDoc(db,code,id).get();if(ref!==r)return;
    if(!snap.exists)continue;
    const d=snap.data(),w=watch[i];
    if(!w||w.id!=id||w.t!=d.t)watch[i]={id,t:d.t,at:Date.now()};
    const gone=d.left===true||Date.now()-watch[i].at>AWAY_MS;
-   if(me==0&&S.phase=='lobby'){if(gone&&S.ids[i]==id){S.ids[i]=S.seats[i]=null;delete watch[i];freed=true}}
+   if(isHost()&&S.phase=='lobby'){if(gone&&S.ids[i]==id){S.ids[i]=S.seats[i]=null;delete watch[i];freed=true}}
    else if(gone!=!!away[i]){if(gone)away[i]=true;else delete away[i];changed=true}
   }
   if(freed)save();else if(changed)render();
+  if(!isHost()&&away[hostSeat()]){
+   // The next person still here takes over, going around the table from the old host.
+   const n=S.ids.length,next=S.ids.map((_,k)=>(hostSeat()+k)%n).slice(1).find(i=>S.ids[i]&&!away[i]);
+   if(next===me)takeOver();
+  }
  }catch(e){}finally{checking=false}
 }
-let AWAY_MS=30000;
+// The waiting room is always laid out with the host in seat 0. Turning the seats keeps partners together.
+function seatHost(h){
+ const n=S.ids.length;for(const k of['ids','seats'])S[k]=S[k].map((_,i)=>S[k][(i+h)%n]);
+ S.host=0;me=0;away={};watch={};
+}
+function takeOver(){
+ const old=hostSeat();
+ if(S.phase=='lobby'){S.ids[old]=S.seats[old]=null;seatHost(me)}else S.host=me;
+ toast('You’re the host now.');save();
+}
+let AWAY_MS=20000;
 setInterval(checkIn,6000);
 // The last friend table, so it can be rejoined without the code.
 const lastTable=()=>{try{const t=JSON.parse(get('table'));return t&&/^[a-z0-9]{6}$/.test(t.code)&&Date.now()-t.at<864e5?t:null}catch(e){return null}};
 function leave(){
  if(S&&S.code&&ref&&me>=0){
-  const code=S.code,done=S.phase=='end'||(S.phase=='lobby'&&!(me==0&&S.ids.slice(1).some(Boolean)));
+  const code=S.code,done=S.phase=='end'||(S.phase=='lobby'&&!(isHost()&&S.ids.slice(1).some(Boolean)));
   if(done)set('table','');
   getDb().then(db=>db&&pingDoc(db,code,uid).set({t:Date.now(),left:true})).catch(()=>{});
  }
  away={};watch={};showScores=false;
- unsub&&unsub();unsub=ref=pending=null;pick=[];tapped=null;S=null;note=''}
+ unsub&&unsub();unsub=ref=pending=refresh=null;syncing=false;lifted=null;pick=[];tapped=null;S=null;note=''}
 async function table(code,create){
  leave();
- if(!name){note='Enter your name first.';return render()}
+ page='friends';if(!name){note='Enter your name first.';return render()}
+ editName=false;
  note='Opening table…';render();
  let db=null;db=online;
  if(!db){note='Friend tables aren’t set up yet. Solo play still works.';return render()}
@@ -476,14 +596,18 @@ async function table(code,create){
   if(!snap.exists){if(first&&!snap.metadata?.fromCache){first=false;if(!create){const t=lastTable();if(t&&t.code==code)set('table','');note='No table has that code. Check it with your friend.';leave_keep();return render()}S=fresh();S.code=code;me=0;note='';entered();save()}return}
   first=false;const raw=snap.data().s,next=JSON.parse(raw);
   if(S&&((next.v||0)<(S.v||0)||raw==JSON.stringify(S)))return;
+  const before=S&&S.ids[hostSeat()];
   S=next;note='';
   me=S.ids.indexOf(uid);
-  if(me<0){let i=[2,1,3].find(i=>!S.ids[i]);if(i&&S.phase=='lobby'){me=i;S.ids[i]=uid;S.seats[i]=name;entered();return save()}note='That table is full or already playing.';leave_keep();return render()}
+  if(before&&before!=S.ids[hostSeat()]&&me>=0)toast(isHost()?'You’re the host now.':(S.seats[hostSeat()]||'Someone')+' is the host now.');
+  if(S.phase=='lobby'){away={}}
+  if(me<0){let i=(S.five?[1,2,3,4]:S.six?[3,1,2,4,5]:[2,1,3]).find(i=>!S.ids[i]);if(i&&S.phase=='lobby'){me=i;S.ids[i]=uid;S.seats[i]=name;entered();return save()}note='That table is full or already playing.';leave_keep();return render()}
   if(entering)entered();
   render();
  };
  const r=ref,stop=r.onSnapshot(receive,()=>{note='Couldn’t reach that table. Trying again…';render()});
  // Also check for moves while waiting, in case a live update is late.
+ refresh=async()=>{const snap=await r.get();if(ref===r&&snap.exists)receive(snap)};
  const poll=setInterval(async()=>{
   if(ref!==r||!S||document.hidden||writing||(S.phase=='play'&&S.turn==me))return;
   try{const snap=await r.get();if(ref===r&&snap.exists)receive(snap)}catch(e){}
@@ -495,7 +619,7 @@ function leave_keep(){let n=note;leave();note=n}
 const BIRD='<svg class="bird" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1.5 10.2 8 7.6C9 5 11.300 3.500 14 3.500c3.600 0 6 2.500 6.500 5.800.4 2.700 2 4.700 4.200 6.900L31 23.500l-7.200-1.700 3 4.700-7.600-4.300c-1 .5-2 .8-3.200.9l.6 4.400h2.900v1.500h-7.400v-1.500h2.800l-.7-4.500C9.700 22 7 18.600 7 14.300c0-1 .1-2 .4-2.900z"/><circle cx="12.600" cy="7.700" r="1.200" fill="#d8f1ff"/><path d="M13 13.500c2.200 4 5.600 6 10 6.600" fill="none" stroke="#d8f1ff" stroke-width="1.200" stroke-linecap="round"/></svg>';
 function card(c,attr=''){
  const bird=c==CROW,n=bird?BIRD:rank(c)==15?1:rank(c),label=bird?'Rook':COL[col(c)];
- return`<button class="card c${col(c)} ${c==15?'one':''} ${pick.includes(c)?'sel':''}" ${attr} aria-label="${bird?'Rook':label+' '+n}"><span class="ix">${n}<small>${label}</small></span><span class="mid">${n}</span></button>`;
+ return`<button class="card c${col(c)} ${c==15?'one':''} ${pick.includes(c)?'sel':''} ${c===lifted?'up '+(Date.now()-liftedAt<180?'rise':''):''}" ${attr} aria-label="${bird?'Rook':label+' '+n}"><span class="ix">${n}<small>${label}</small></span><span class="mid">${n}</span></button>`;
 }
 const who=i=>esc(S.seats[i]||AI[i]);
 const seen={};let sweptAt=0;let codeIn='';
@@ -519,6 +643,271 @@ function pileHtml(){
   pickedAt[c]??=now;const t=now-pickedAt[c];
   return`<div class="${t<250?'new':''}" style="animation-delay:-${t}ms">${card(c,`data-card="${c}"`)}</div>`}).join('')}</div>`;
 }
+// ---------- Spades ----------
+// Cards are 1000 + suit*100 + rank. Suits: 0 clubs, 1 diamonds, 2 hearts, 3 spades. Ace is 14.
+const SP_DECK=[];for(let c=0;c<4;c++)for(let r=2;r<15;r++)SP_DECK.push(1000+c*100+r);
+const SUITS=['♣\uFE0E','♦\uFE0E','♥\uFE0E','♠\uFE0E'],SUITNAMES=['Clubs','Diamonds','Hearts','Spades'];
+const spSuit=c=>(c-1000)/100|0,spFace=r=>({11:'J',12:'Q',13:'K',14:'A'}[r]||r);
+const isSp=s=>!!s&&s.game=='spades';
+function spDeal(s){
+ s.log||=[];s.gid||=Math.random().toString(36).slice(2);
+ const n=spN(s),each=spC(s).each,all=v=>Array.from({length:n},v);
+ if(!s.log.length)s.bags=s.score.map(()=>0);
+ const d=mix([...spDeck(s)]);
+ s.dealer=(s.dealer+1)%n;
+ Object.assign(s,{phase:'bid',turn:(s.dealer+1)%n,hands:all((_,i)=>d.slice(i*each,i*each+each)),raised:[null,null],bids:all(()=>null),tricks:all(()=>0),broken:false,trick:[],played:[],voids:all(()=>[]),claimed:null});
+}
+// Low club version: the 2 of clubs leads and everyone plays their lowest club. With no clubs, any card goes.
+const SP_MODES={standard:'Standard',club:'Lowest club first',five:'5 players, no teams',six:'6 players, 3 teams'};
+let spMode=Object.hasOwn(SP_MODES,get('sp-mode')||'')?get('sp-mode'):get('low-club')=='1'?'club':'standard';
+// Table sizes. Seats i and i+teams are partners, so with 5 teams of 1 nobody has one.
+const SP_DECK5=SP_DECK.filter(c=>c!=1102&&c!=1202),SP_DECK6=SP_DECK.filter(c=>rank(c)!=2);
+const SP4={n:4,teams:2,each:13,deck:SP_DECK,pen:100},SP5={n:5,teams:5,each:10,deck:SP_DECK5,nil:50,bags:5,pen:50,goal:300},SP6={n:6,teams:3,each:8,deck:SP_DECK6,nil:30,bags:3,pen:30,goal:300};
+const spC=s=>s.five?SP5:s.six?SP6:SP4,spN=s=>spC(s).n,spDeck=s=>spC(s).deck,spPal=(s,p)=>s.five?-1:(p+spC(s).teams)%spC(s).n;
+const spLeader=s=>s.low?s.hands.findIndex(h=>h.includes(1002)):(s.dealer+1)%spN(s);
+const lowTrick=s=>!!s.low&&s.phase=='play'&&s.played.length<4;
+function spLegal(s,p){
+ const h=s.hands[p];
+ if(lowTrick(s)){const cl=h.filter(c=>spSuit(c)==0);return cl.length?[Math.min(...cl)]:h}
+ if(!s.trick.length){const side=h.filter(c=>spSuit(c)!=3);return s.broken||!side.length?h:side}
+ const lead=spSuit(s.trick[0].c),f=h.filter(c=>spSuit(c)==lead);return f.length?f:h;
+}
+const spPower=(c,lead)=>spSuit(c)==3?200+rank(c):spSuit(c)==lead?100+rank(c):0;
+function spWinner(s){const l=spSuit(s.trick[0].c);return s.trick.reduce((a,b)=>spPower(b.c,l)>spPower(a.c,l)?b:a)}
+// Bids this seat may make. Next to a nil you bid at least 4 or go double nil. Going nil next to a 1, 2 or 3 raises it to 4.
+function spBids(s,p){
+ if(s.five||s.six)return Array.from({length:spC(s).each-(s.bids[spPal(s,p)]||0)+1},(_,i)=>i);
+ const pal=s.bids[(p+2)%4],from=pal===0?4:1,to=13-(pal||0),list=[0];
+ for(let n=from;n<=to;n++)list.push(n);
+ return list;
+}
+function spAct(s,a){
+ const p=s.turn;
+ if(s.phase=='bid'){
+  if(!spBids(s,p).includes(a.bid))return;
+  const pal=s.five||s.six?-1:(p+2)%4;if(a.bid===0&&s.bids[pal]>0&&s.bids[pal]<4)s.raised[pal%2]=pal;
+  s.bids=s.bids.map((b,i)=>i==p?a.bid:i==pal&&a.bid===0&&b>0&&b<4?4:b);s.turn=(p+1)%spN(s);
+  if(s.bids.every(b=>b!=null)){s.phase='play';s.turn=spLeader(s)}
+ }else if(s.phase=='play'&&a.claim){
+  if(!spCanClaim(s,p))return;
+  s.claimed=p;s.tricks=s.tricks.map((n,i)=>i==p?n+s.hands[p].length:n);s.hands=s.hands.map(()=>[]);spFinish(s);
+ }else if(s.phase=='play'){
+  const l=s.trick.length?spSuit(s.trick[0].c):null;if(l!=null&&spSuit(a.c)!=l)s.voids[p][l]=true;
+  if(spSuit(a.c)==3)s.broken=true;
+  s.played.push(a.c);s.hands[p]=s.hands[p].filter(c=>c!=a.c);s.trick.push({p,c:a.c});
+  if(s.trick.length==spN(s))s.phase='trick';else s.turn=(p+1)%spN(s);
+ }
+}
+function spResolve(s){
+ const w=spWinner(s).p;
+ s.tricks=s.tricks.map((n,i)=>i==w?n+1:n);s.trick=[];s.turn=w;s.phase='play';
+ if(!s.hands[0].length)spFinish(s);
+}
+// Made: 10 a trick bid (200 for a team bid of 10 or more), 1 for each extra. Set: lose the same. Nil: 100 either way. Every 10 bags costs 100.
+function spFinish(s){
+ if(s.five||s.six){
+  // 5 players: nil 50, 5 bags cost 50. 6 players: nil 30, 3 bags cost 30.
+  const C=spC(s),z=()=>s.score.map(()=>0),e={bid:z(),took:z(),gain:z(),bags:z(),penalty:z(),nils:[],ok:z(),double:z(),bids:[...s.bids],tricks:[...s.tricks]};
+  s.score=[...s.score];s.bags=[...s.bags];
+  for(let t=0;t<C.teams;t++){
+   const who=s.bids.map((_,i)=>i).filter(i=>i%C.teams==t),bid=who.reduce((n,i)=>n+s.bids[i],0),took=who.reduce((n,i)=>n+s.tricks[i],0);let g=0;
+   for(const i of who)if(s.bids[i]===0){const ok=!s.tricks[i];g+=ok?C.nil:-C.nil;e.nils.push({p:i,name:s.seats[i]||AI[i],made:ok})}
+   if(!bid){e.double[t]=who.length>1?1:0;e.ok[t]=g>0?true:g<0?false:null}
+   else if(took>=bid){g+=bid*10+took-bid;s.bags[t]+=took-bid;while(s.bags[t]>=C.bags){s.bags[t]-=C.bags;g-=C.pen;e.penalty[t]++}e.ok[t]=true}
+   else{g-=bid*10;e.ok[t]=false}
+   s.score[t]+=g;e.bid[t]=bid;e.took[t]=took;e.gain[t]=g;e.bags[t]=s.bags[t];
+  }
+  e.score=[...s.score];s.last=e;if(s.log)s.log.push(e);
+  const top=Math.max(...s.score);s.phase=top>=C.goal&&s.score.filter(x=>x==top).length==1?'end':'over';return;
+ }
+ const e={bid:[0,0],took:[0,0],gain:[0,0],bags:[0,0],penalty:[0,0],nils:[],ok:[true,true],double:[0,0],bids:[...s.bids],tricks:[...s.tricks]};
+ s.score=[...s.score];s.bags=[...s.bags];
+ for(const t of[0,1]){
+  const bid=s.bids[t]+s.bids[t+2],took=s.tricks[t]+s.tricks[t+2];let g=0;
+  for(const i of[t,t+2])if(s.bids[i]===0){const ok=!s.tricks[i];g+=ok?100:-100;e.nils.push({p:i,name:s.seats[i]||AI[i],made:ok})}
+  // Double nil: each nil counts by itself, so one made and one missed cancel out. There are no bags.
+  if(bid===0){e.double[t]=1;e.ok[t]=g>0?true:g<0?false:null;s.score[t]+=g;e.bid[t]=0;e.took[t]=took;e.gain[t]=g;e.bags[t]=s.bags[t];continue}
+  const worth=bid>=10?200:bid*10;
+  if(took>=bid){g+=worth+took-bid;s.bags[t]+=took-bid;if(s.bags[t]>=10){s.bags[t]-=10;g-=100;e.penalty[t]=1}}else{g-=worth;e.ok[t]=false}
+  s.score[t]+=g;e.bid[t]=bid;e.took[t]=took;e.gain[t]=g;e.bags[t]=s.bags[t];
+ }
+ e.score=[...s.score];s.last=e;if(s.log)s.log.push(e);
+ s.phase=Math.max(...s.score)>=500&&s.score[0]!=s.score[1]?'end':'over';
+}
+function spArrange(h){
+ const n=g=>g==3?99:h.filter(c=>spSuit(c)==g).length;
+ return[...h].sort((a,b)=>n(spSuit(b))-n(spSuit(a))||spSuit(b)-spSuit(a)||rank(b)-rank(a));
+}
+// Only when every card left is certain to win, going by what this seat can know.
+function spCanClaim(s,p){
+ const h=s.hands[p];
+ if(s.phase!='play'||s.turn!=p||s.trick.length||h.length<2||lowTrick(s))return false;
+ const seen=new Set([...h,...s.played]),out=spDeck(s).filter(c=>!seen.has(c)),boss=c=>!out.some(x=>spSuit(x)==spSuit(c)&&x>c);
+ const trumps=out.filter(c=>spSuit(c)==3).length,mine=h.filter(c=>spSuit(c)==3);
+ return(trumps==0||(mine.filter(boss).length>=trumps&&(s.broken||mine.length==h.length)))&&h.every(c=>spSuit(c)==3||boss(c));
+}
+// Computer play. It uses only its own hand, the bids and the cards already played.
+function spPlay(s){
+ const p=s.turn,h=s.hands[p],L=spLegal(s,p);if(L.length==1)return L[0];
+ if(Math.random()<({easy:.5,medium:.1}[s.level]||0))return L[Math.random()*L.length|0];
+ const C=spC(s),pal=spPal(s,p),opps=s.bids.map((_,i)=>i).filter(i=>i!=p&&i!=pal),b=s.bids,k=s.tricks,left=h.length;
+ const nil=i=>b[i]===0&&!k[i],need=s.five?b[p]-k[p]:b[p]+b[pal]-k[p]-k[pal],oppNeed=C.teams>2?0:b[opps[0]]+b[opps[1]]-k[opps[0]]-k[opps[1]];
+ const want=need>0||(oppNeed>0&&oppNeed>=left-1),isS=c=>spSuit(c)==3;
+ const seen=new Set([...h,...s.played]),out=spDeck(s).filter(c=>!seen.has(c)),boss=c=>!out.some(x=>spSuit(x)==spSuit(c)&&x>c);
+ const low=a=>a.reduce((x,y)=>(isS(y)-isS(x)||rank(y)-rank(x))<0?y:x),high=a=>a.reduce((x,y)=>rank(y)>rank(x)?y:x);
+ if(!s.trick.length){
+  const side=L.filter(c=>!isS(c)),pool=side.length?side:L;
+  if(nil(p))return low(pool);
+  if(nil(pal))return high(L.filter(boss).length?L.filter(boss):pool);
+  if(opps.some(nil)&&need<=2)return low(pool);
+  if(want){
+   const oppTrump=out.some(isS),win=side.filter(c=>boss(c)&&!(oppTrump&&opps.some(o=>s.voids[o][spSuit(c)]&&!s.voids[o][3])));
+   if(win.length)return high(win);
+   const sp=L.filter(isS);if(sp.length&&boss(high(sp))&&(sp.length>=3||!side.length))return high(sp);
+   // Lead from a short suit to ruff later, but not away from a king.
+   const n=c=>h.filter(x=>spSuit(x)==spSuit(c)).length,safe=side.filter(c=>rank(c)<11);
+   if(safe.length)return safe.reduce((x,y)=>(n(y)-n(x)||rank(y)-rank(x))<0?y:x);
+  }
+  return low(pool);
+ }
+ const w=spWinner(s),lead=spSuit(s.trick[0].c),last=s.trick.length==spN(s)-1,pw=c=>spPower(c,lead),now=pw(w.c);
+ const win=L.filter(c=>pw(c)>now).sort((x,y)=>pw(x)-pw(y)),lose=L.filter(c=>pw(c)<now);
+ const shed=a=>a.reduce((x,y)=>rank(y)+isS(y)*20>rank(x)+isS(x)*20?y:x),duck=()=>lose.length?high(lose.some(c=>!isS(c))?lose.filter(c=>!isS(c)):lose):last?win[win.length-1]:win[0];
+ if(nil(p))return lose.length?shed(lose):last?win[win.length-1]:win[0];
+ if(nil(w.p)&&w.p!=pal&&lose.length)return duck();
+ if(nil(pal)&&win.length&&(w.p==pal||s.trick.length<C.n-C.teams))return last?win[0]:win[win.length-1];
+ if(!want)return duck();
+ if(w.p==pal&&(last||boss(w.c)||rank(w.c)>12||(isS(w.c)&&lead!=3)))return low(lose.length?lose:L);
+ if(win.length){
+  if(last)return win[0];
+  const sure=win.find(c=>spSuit(c)==lead&&boss(c));if(sure)return sure;
+  if(lead!=3&&isS(win[0])&&w.p!=pal)return win[0];
+  if(s.trick.length>=C.n-2&&w.p!=pal){const t=win[win.length-1];if(rank(t)>10)return t}
+ }
+ return low(lose.length?lose:L);
+}
+function spGuess(s,p){
+ const seen=new Set([...s.hands[p],...s.played]),out=spDeck(s).filter(c=>!seen.has(c)),need=s.hands.map((h,i)=>i==p?0:h.length);
+ for(let t=0;t<40;t++){
+  const room=[...need],hands=need.map(()=>[]);
+  const cards=mix([...out]).map(c=>[c,need.map((_,i)=>i).filter(i=>need[i]&&!s.voids[i][spSuit(c)])]).sort((a,b)=>a[1].length-b[1].length);
+  if(cards.every(([c,who])=>{
+   const open=who.filter(i=>room[i]);if(!open.length)return false;
+   let n=Math.random()*open.reduce((x,i)=>x+room[i],0);const i=open.find(i=>(n-=room[i])<0)??open[0];
+   hands[i].push(c);room[i]--;return true}))return hands;
+ }
+ return null;
+}
+const spCopy=(s,hands)=>({...s,level:'sim',log:null,seats:[],hands:hands.map(h=>[...h]),trick:[...s.trick],played:[...s.played],voids:s.voids.map(v=>[...v])});
+function spRun(x){while(x.phase!='over'&&x.phase!='end')if(x.phase=='trick')spResolve(x);else spAct(x,{c:spPlay(x)});return x}
+function spSearch(s){
+ const p=s.turn,C=spC(s),t=p%C.teams,others=s.score.map((_,i)=>i).filter(i=>i!=t),L=spLegal(s,p);if(L.length==1)return L[0];
+ const usual=spPlay({...s,level:'sim'}),choices=[usual,...L.filter(c=>c!=usual)],total=choices.map(()=>0),start=Date.now();
+ for(let n=0;n<SEARCH.samples&&(n<12||Date.now()-start<SEARCH.ms);n++){
+  const g=spGuess(s,p);if(!g)continue;g[p]=s.hands[p];
+  choices.forEach((c,i)=>{
+   const x=spCopy(s,g);spAct(x,{c});spRun(x);const e=x.last;
+   // A bag is worth 1 now but costs about 10 later.
+   const v=k=>e.gain[k]+e.penalty[k]*C.pen-10*Math.max(0,e.took[k]-e.bid[k]);
+   total[i]+=v(t)-others.reduce((n,k)=>n+v(k),0)/others.length+(x.phase=='end'?(others.every(k=>x.score[t]>x.score[k])?1000:-1000):0);
+  });
+ }
+ return choices[total.indexOf(Math.max(...total))];
+}
+// Bids by playing the hand out on practice deals of the cards it cannot see.
+function spBid(s){
+ const p=s.turn,h=s.hands[p],pal=spPal(s,p),none=s.bids.map(()=>0),both=s.bids[pal]===0,raise=!s.six&&s.bids[pal]>0&&s.bids[pal]<4;
+ const trial=(bids,n)=>{let sum=0,zero=0;for(let i=0;i<n;i++){
+  const g=spGuess({...s,played:[]},p);g[p]=h;
+  const x=spCopy({...s,phase:'play',bids,tricks:none,score:s.score.map(()=>0),bags:s.score.map(()=>0)},g);x.turn=spLeader(x);spRun(x);sum+=x.last.tricks[p];zero+=!x.last.tricks[p]&&(!raise||x.last.tricks[pal]>=4)}
+  return{avg:sum/n,zero:zero/n}};
+ const avg=trial(none.map(()=>13),60).avg;
+ if(s.five||s.six){
+  // The partner's bid isn't raised here, so judge a nil only by its own chance.
+  const bids=none.map((_,i)=>i==p?0:i==pal&&s.bids[pal]!=null?s.bids[pal]:s.six?1:2),most=spBids(s,p).length-1;
+  if(avg<(s.six?.8:1.5)&&!h.some(c=>c>1311)&&trial(bids,60).zero>({easy:.95,medium:.88}[s.level]||.82))return 0;
+  return Math.max(Math.min(1,most),Math.min(most,Math.floor(avg+(s.five?SP_NUDGE5:SP_NUDGE6))+(s.level=='easy'?(Math.random()*3|0)-1:0)));
+ }
+ if(avg<(both?2.6:1.9)&&!h.some(c=>c>1312)){
+  const bids=[4,4,4,4];bids[p]=0;if(s.bids[pal]===0)bids[pal]=0;if(trial(bids,60).zero>(both?.6:({easy:.97,medium:.92}[s.level]||.88)))return 0;
+ }
+ let bid=Math.floor(avg+SP_NUDGE);
+ if(s.level=='easy')bid+=(Math.random()*3|0)-1;
+ return Math.max(s.bids[pal]===0?4:1,Math.min(bid,13-(s.bids[pal]||0)));
+}
+let SP_NUDGE=.3,SP_NUDGE5=.3,SP_NUDGE6=.3;
+const spBot=s=>s.phase=='bid'?{bid:spBid(s)}:{c:s.level=='hard'?spSearch(s):spPlay(s)};
+function spCard(c,attr){
+ const k=spSuit(c),f=spFace(rank(c));
+ return`<button class="card sp ${k==1||k==2?'red':''} ${c===lifted?'up '+(Date.now()-liftedAt<180?'rise':''):''}" ${attr} aria-label="${{J:'Jack',Q:'Queen',K:'King',A:'Ace'}[f]||f} of ${SUITNAMES[k]}"><span class="ix">${f}<small>${SUITS[k]}</small></span><span class="mid">${SUITS[k]}</span></button>`;
+}
+const bidWord=b=>b===0?'Nil':b;
+function spTable(){
+ const mine=S.turn==me&&S.phase!='trick',ph=S.phase,now=Date.now(),n=spN(S),five=S.five,six=S.six,T=spC(S).teams,us=me%2,them=1-us,rel=i=>(i-me+n)%n;
+ const plate=i=>{
+  const gone=away[i],b=S.bids[i],tag=b==null?'':ph=='bid'?bidWord(b):b===0?(S.tricks[i]?'Nil lost':'Nil'):S.tricks[i]+'/'+b;
+  return`<span class="pw"><span ${i!=me?`data-who="${i}" role="button" tabindex="0"`:''} class="plate ${five||i%T==me%T?'':six&&(i-me+n)%T==2?'foe2':'foe'} ${S.turn==i&&ph!='trick'?'turn':''}"><i>${esc((S.seats[i]||AI[i])[0].toUpperCase())}</i>${five||six?`<span class="nm">${who(i)}</span>${six||i==me?'':`<span class="pts">${S.score[i]}</span>`}`:who(i)}${gone?'<small>Away</small>':''}${tag!==''?`<em>${tag}</em>`:''}</span>${S.dealer==i?'<u role="img" aria-label="Dealer">D</u>':''}</span>`};
+ if(ph!='trick')sweptAt=0;else sweptAt||=now;
+ for(const k in seen)if(!S.trick.some(x=>x.c==k))delete seen[k];
+ const seats=Array.from({length:n-1},(_,k)=>k+1).map(d=>{const i=(me+d)%n;return`<div class="seat s${d}">${plate(i)}<div class="backs">${'<i></i>'.repeat(S.hands[i].length)}</div></div>`}).join('');
+ const played=S.trick.map(x=>{seen[x.c]??=now;const t=now-seen[x.c],sweep=ph=='trick'?`<div class="sweep to${rel(spWinner(S).p)}" style="animation-delay:${2300-(now-sweptAt)}ms">`:'<div>';
+  return`<div class="spot p${rel(x.p)} ${t<280?'fly':''}" style="animation-delay:-${t}ms">${sweep}${spCard(x.c,'tabindex="-1"')}</div></div>`}).join('');
+ const sum=(a,t)=>(a[t]||0)+(a[t+2]||0),box=t=>ph=='bid'?(S.bids[t]==null&&S.bids[t+2]==null?'–':sum(S.bids,t)):sum(S.tricks,t)+'/'+sum(S.bids,t);
+ const pal=five||six?null:S.bids[(me+2)%4],best=five||six?Math.max(...S.score.filter((_,i)=>i!=me%T)):0,mate=spPal(S,me),msg=ph=='trick'?who(spWinner(S).p)+' takes the trick':mine?(ph=='bid'?(pal==null?(six&&S.bids[mate]!=null?`${who(mate)} bid ${S.bids[mate]===0?'nil':S.bids[mate]}. What’s your bid?`:'How many tricks will you take?'):pal===0?`${who((me+2)%4)} bid nil. Bid 4 or more, or go double nil.`:`${who((me+2)%4)} bid ${pal}. ${pal<10?`Bid ${10-pal} or more to play for 200.`:'You’re playing for 200.'}${pal<4?` Going nil raises ${who((me+2)%4)} to 4.`:''}`):lowTrick(S)?(S.hands[me].some(c=>spSuit(c)==0)?`First trick: play your lowest club`:'First trick: you have no clubs, so play any card'):'Your turn'):!isHost()&&away[hostSeat()]?`${who(hostSeat())} is away. Finding a new host…`:'Waiting for '+who(S.turn);
+ let h=`<div class="bar"><div class="score" data-scores="1" role="button" tabindex="0" aria-label="Score history">${five||six?`<div>${five?'You':'Us'}<b>${S.score[me%T]}</b></div><div>Best<b>${best}</b></div>`:`<div>Us<b>${S.score[us]}</b></div><div>Them<b>${S.score[them]}</b></div>`}</div><div class="trump t3 took">${five||six?(ph=='bid'?`Total bid<span><b>${S.bids.reduce((a,b)=>a+(b||0),0)} of ${spC(S).each}</b></span>`:`${five?'Your':'Team'} tricks<span><b>${five?S.tricks[me]+'/'+bidWord(S.bids[me]):(S.tricks[me]+S.tricks[mate])+'/'+(S.bids[me]+S.bids[mate])}</b></span>`):`${ph=='bid'?'Bids':'Tricks'}<span><b>${box(us)}</b><b>${box(them)}</b></span>`}</div><span class="tools"><button id="mute" aria-label="${muted?'Turn sound on':'Turn sound off'}">${muted?'🔇':'🔊'}</button><button id="home">Leave</button></span></div><div class="table ${five?'five':six?'five six':''}">${seats}${played}</div><div class="dock">${note?`<p role="status" class="say raised">${esc(note)}</p>`:''}<div class="say" role="status">${lifted!=null?'Tap the card again to play it':msg}</div>${!five&&!six&&S.raised?.[us]!=null&&S.played.length<4?`<div class="say raised">${who((S.raised[us]+2)%4)} went nil, so ${S.raised[us]==me?'your':who(S.raised[us])+'’s'} bid is now 4.</div>`:''}`;
+ if(ph=='bid'&&mine)h+=`<div class="row bids spbids">${spBids(S,me).map(i=>`<button class="${i?'go':pal===0?'double':''}" data-bid="${i}">${!i&&pal===0?'Double nil':bidWord(i)}</button>`).join('')}</div>`;
+ if(spCanClaim(S,me))h+='<div class="row"><button class="go" id="claim">Claim the rest</button></div>';
+ const ok=ph=='play'&&mine?spLegal(S,me):[],shown=spArrange(S.hands[me]),two=shown.length>(five||six?10:9),half=Math.ceil(shown.length/2);
+ const fan=(cards,cls)=>`<div class="hand ${cls}">${cards.map((c,i)=>{const d=i-(cards.length-1)/2;return spCard(c,`style="--r:${d*1.6}deg;--y:${d*d*.5}px" `+(ok.includes(c)?`data-card="${c}"`:(ph=='play'&&mine)||((ph=='play'||ph=='trick')&&!S.broken&&spSuit(c)==3)?'disabled':''))}).join('')}</div>`;
+ return h+`<div class="row">${plate(me)}</div>`+(two?fan(shown.slice(0,half),'two')+fan(shown.slice(half),'two'):fan(shown,''))+'</div>';
+}
+function spSummary(){
+ if(S.five||S.six)return spSummary5();
+ const us=me%2,e=S.last,over=S.phase=='end',made=t=>e.ok?e.ok[t]:e.took[t]>=e.bid[t],ok=made(us),theirs=made(1-us);
+ const head=over?(S.score[us]>S.score[1-us]?'You win!':'They win'):ok===null?'Nils canceled out':!ok?'We went set':theirs===false?'They went set':'We made it';
+ const team=(t,label)=>{const nils=e.nils.filter(n=>n.p%2==t);
+  return`<div class="${t==us?'bidder':''}"><h2>${label}</h2><b>${S.score[t]}</b><span>${e.gain[t]<0?'−':'+'}${Math.abs(e.gain[t])} this hand</span><p>${e.double?.[t]?`Double nil${made(t)===null?' canceled out':made(t)?' made':' missed'}`:`Bid ${e.bid[t]}, took ${e.took[t]}`}</p>${e.bid[t]>=10?'<p>Played for 200</p>':''}${nils.map(n=>`<p>${esc(n.name)} ${n.made?'made nil':'missed nil'}</p>`).join('')}<p>${e.penalty[t]?'10 bags: −100':`Bags: ${S.bags[t]}`}</p></div>`};
+ return`<div class="sum"><h1>${head}</h1>${S.claimed!=null?`<div class="claimed" role="status"><strong>${who(S.claimed)}</strong>claimed the rest of the tricks</div>`:''}
+<div class="totals sptotals">${team(us,'Us')}${team(1-us,'Them')}</div>
+<div class="sumfoot">${!isHost()?`<p>${away[hostSeat()]?`${who(hostSeat())} is away. Finding a new host…`:'Waiting for the host.'}</p>`:over?'<button class="go big" id="rematch">Rematch</button>'+(S.code?'<button class="big" id="teams">Change teams</button>':''):'<button class="go big" id="next">Deal next hand</button>'}<button class="big" data-scores="1">Score history</button><button class="big" id="home">${over||S.code?'Leave game':'Save and leave'}</button></div></div>`;
+}
+const signed=g=>(g<0?'−':'+')+Math.abs(g);
+const teamName=t=>S.ids.map((_,i)=>i).filter(i=>i%spC(S).teams==t).map(i=>S.six&&i==me?'You':who(i)).join(' & ');
+function spSummary5(){
+ const e=S.last,C=spC(S),my=me%C.teams,over=S.phase=='end',order=S.score.map((_,i)=>i).sort((a,b)=>S.score[b]-S.score[a]),W=S.six?'We':'You';
+ const head=over?(order[0]==my?'You win!':S.six?'You lost':who(order[0])+' wins'):e.ok[my]===null?'Nils canceled out':S.five&&e.bid[my]===0?(e.ok[my]?'You made nil':'You missed nil'):e.ok[my]?W+' made it':W+' went set';
+ const line=t=>{const nils=e.nils.filter(n=>n.p%C.teams==t).map(n=>S.five?(n.made?'Made nil':'Missed nil'):`${esc(n.name)} ${n.made?'made':'missed'} nil`);
+  return[e.bid[t]?`Bid ${e.bid[t]}, took ${e.took[t]}`:'',...nils,e.penalty[t]?`${C.bags*e.penalty[t]} bags: −${C.pen*e.penalty[t]}`:'Bags: '+S.bags[t]].filter(Boolean).join('. ')};
+ return`<div class="sum"><h1>${head}</h1>${S.claimed!=null?`<div class="claimed" role="status"><strong>${who(S.claimed)}</strong>claimed the rest of the tricks</div>`:''}
+<div class="ranks">${order.map((t,k)=>`<div class="${t==my?'bidder':''}"><i>${k+1}</i><span><b>${teamName(t)}${S.five&&t==me&&who(t)!='You'?' (you)':''}</b><small class="${e.ok[t]===false?'wentset':''}">${line(t)}</small></span><strong>${S.score[t]}<small>${signed(e.gain[t])}</small></strong></div>`).join('')}</div>
+<div class="sumfoot">${!isHost()?`<p>${away[hostSeat()]?`${who(hostSeat())} is away. Finding a new host…`:'Waiting for the host.'}</p>`:over?'<button class="go big" id="rematch">Rematch</button>'+(S.code?'<button class="big" id="teams">'+(S.six?'Change teams':'Back to waiting room')+'</button>':''):'<button class="go big" id="next">Deal next hand</button>'}<button class="big" data-scores="1">Score history</button><button class="big" id="home">${over||S.code?'Leave game':'Save and leave'}</button></div></div>`;
+}
+function spScores5(){
+ const T=spC(S).teams,seats=S.score.map((_,d)=>(me+d)%T),rows=(S.log||[]).map((x,i)=>`<tr><td>${i+1}</td>${seats.map(t=>`<td>${x.score[t]}<small class="${x.ok[t]===false?'wentset':''}">${signed(x.gain[t])}</small></td>`).join('')}</tr>`).join('');
+ return`<div class="sheet scores" role="dialog" aria-label="Score history"><h2>Score history</h2>${rows?`<div class="scroll"><table class="sptable fivetable"><tr><th>Hand</th>${seats.map(i=>`<th>${S.six?teamName(i):i==me?'You':who(i)}</th>`).join('')}</tr>${rows}<tr><td>Bags</td>${seats.map(i=>`<td>${S.bags[i]}</td>`).join('')}</tr></table></div>`:'<p>No hands finished yet.</p>'}${S.code?`<p>Table code: <b>${esc(S.code.toUpperCase())}</b></p>`:''}<button class="big" data-scores="1">Close</button></div>`;
+}
+function spScores(){
+ if(S.five||S.six)return spScores5();
+ const us=me%2,rows=(S.log||[]).map((x,i)=>`<tr><td>${i+1}</td>${[us,1-us].map(t=>`<td>${x.score[t]} <small class="${(x.ok?x.ok[t]!==false:x.took[t]>=x.bid[t])?'':'wentset'}">${x.gain[t]<0?'−':'+'}${Math.abs(x.gain[t])}, ${x.double?.[t]?'double nil':`took ${x.took[t]} of ${x.bid[t]}`}</small></td>`).join('')}</tr>`).join('');
+ return`<div class="sheet scores" role="dialog" aria-label="Score history"><h2>Score history</h2>${rows?`<div class="scroll"><table class="sptable"><tr><th>Hand</th><th>Us</th><th>Them</th></tr>${rows}</table></div>`:'<p>No hands finished yet.</p>'}<p>Bags: us ${S.bags[us]}, them ${S.bags[1-us]}</p>${S.code?`<p>Table code: <b>${esc(S.code.toUpperCase())}</b></p>`:''}<button class="big" data-scores="1">Close</button></div>`;
+}
+let spStats={};try{spStats=JSON.parse(get('stats-spades'))||{}}catch(e){}
+function spRecord(){
+ if(!S.gid||!S.log||me<0||!['over','end'].includes(S.phase))return;
+ const c=spStats.counted||=[],add=k=>spStats[k]=(spStats[k]||0)+1;
+ let g=c.find(x=>x.id==S.gid);if(!g){g={id:S.gid,n:0,end:false};c.push(g);if(c.length>20)c.shift()}
+ if(g.n>=S.log.length&&(g.end||S.phase!='end'))return;
+ for(;g.n<S.log.length;g.n++){const x=S.log[g.n],t=me%spC(S).teams;if(!x.ok||x.ok[t]!==null)add((x.ok?x.ok[t]:x.took[t]>=x.bid[t])?'made':'set');if(x.nils.some(n=>n.p==me&&n.made))add('nils')}
+ if(S.phase=='end'&&!g.end){g.end=true;add(S.score.every((x,i)=>i==me%spC(S).teams||x<S.score[me%spC(S).teams])?'wins':'losses')}
+ set('stats-spades',JSON.stringify(spStats));
+}
+const GAMES={rooker:'Rooker',spades:'Spades'};
+let game=get('game')=='spades'?'spades':'rooker';
+const soloKey=g=>g=='spades'?'solo-spades':'solo';
+const SP_HELP=`<p>Partners sit across from each other. Everyone gets 13 cards and bids how many tricks they’ll take. You and your partner add your bids together.</p><p>Follow the suit that was led if you can. Spades beat every other suit, but you can’t lead one until a spade has been played, unless spades are all you have.</p><p>With Lowest club first, whoever has the 2 of clubs leads it, and everyone must play their lowest club on the first trick. If you have no clubs, play any card, even a spade.</p><p>Make your bid: 10 points a trick, plus 1 for each extra trick, called a bag. Every 10 bags costs 100. Miss your bid and you lose 10 points a trick.</p><p>Nil means you’ll take no tricks. It’s worth 100 if you do it and costs 100 if you don’t. If your partner goes nil, you must bid at least 4 or go double nil. If your partner already bid 1, 2 or 3 and you go nil, their bid goes up to 4.</p><p>Double nil means you both go nil. Each nil counts by itself: 200 if you both make it, −200 if you both miss, and 0 if one makes it and one misses. There are no bags on a double nil.</p><p>If your team’s bids add up to 10 or more, making it is worth 200 and missing it costs 200.</p><p>The first team to 500 wins. If both pass 500, the higher score wins.</p>`;
+const SP_HELP5=`<p>Five players, everyone for themselves. The two red 2s are left out, so each player gets 10 cards. Bid how many tricks you’ll take.</p><p>Follow the suit that was led if you can. Spades beat every other suit, but you can’t lead one until a spade has been played, unless spades are all you have.</p><p>Make your bid: 10 points a trick, plus 1 for each extra trick, called a bag. Every 5 bags costs 50. Miss your bid and you lose 10 points a trick.</p><p>Nil means you’ll take no tricks. It’s worth 50 if you do it and costs 50 if you don’t.</p><p>The first player to 300 wins. If more than one passes 300, the highest score wins.</p>`;
+const SP_HELP6=`<p>Six players in three teams of two. Partners sit across from each other. All four 2s are left out, so each player gets 8 cards. You and your partner add your bids together.</p><p>Follow the suit that was led if you can. Spades beat every other suit, but you can’t lead one until a spade has been played, unless spades are all you have.</p><p>Make your bid: 10 points a trick, plus 1 for each extra trick, called a bag. Every 3 bags costs 30. Miss your bid and you lose 10 points a trick.</p><p>Nil means you’ll take no tricks. It’s worth 30 if you do it and costs 30 if you don’t. If you and your partner both go nil, each one counts by itself.</p><p>The first team to 300 wins. If more than one passes 300, the highest score wins.</p>`;
+// ---------- end Spades ----------
 function friendsHtml(){
  if(!friends.length)return'<p>No friends yet. Play at a table together once, then tap <b>Add friend</b> in the waiting room.</p>';
  return'<ul>'+friends.map((f,i)=>`<li class="${openTables[f.id]?'in':''}"><span><b>${esc(f.name)}</b><small>${openTables[f.id]?'Table open':'No open table'}</small></span><span class="acts">${openTables[f.id]?`<button class="go" data-join="${openTables[f.id]}">Join</button>`:''}<button data-drop="${i}" aria-label="Remove ${esc(f.name)}">✕</button></span></li>`).join('')+'</ul>';
@@ -526,7 +915,7 @@ function friendsHtml(){
 async function presence(){
  if(looking)return;looking=true;
  try{
-  const hosting=S&&S.code&&me==0&&S.phase=='lobby'?S.code:'';
+  const hosting=S&&S.code&&isHost()&&S.phase=='lobby'?S.code:'';
   if(hosting&&(posted!=hosting||Date.now()-postedAt>15000)){
    const db=await getDb();if(db){await db.doc('hosts/'+uid).set({code:hosting,t:Date.now()});posted=hosting;postedAt=Date.now()}
   }else if(!hosting&&posted){
@@ -541,13 +930,14 @@ async function presence(){
     }
     const box=document.getElementById('friends'),html=friendsHtml();
     if(!S&&box&&box.dataset.html!=html){box.dataset.html=html;box.innerHTML=html}
+    const hint=document.getElementById('openhint');if(!S&&hint&&!lastTable())hint.innerHTML=friendHint();
    }
   }
  }catch(e){}
  looking=false;
 }
 setInterval(presence,3000);
-const savedGame=()=>{try{const g=JSON.parse(get('solo'));return g&&g.hands?g:null}catch(e){return null}};
+const savedGame=()=>{try{const g=JSON.parse(get(soloKey(game)));return g&&g.hands?g:null}catch(e){return null}};
 // Sounds are made in the page, so there are no files to load.
 let muted=get('muted')=='1',audio=null,heard={n:0,mine:false};
 function tone(freq,when,len,type,vol){
@@ -568,6 +958,7 @@ function cues(){
 let showScores=false;
 let stats={};try{stats=JSON.parse(get('stats'))||{}}catch(e){}
 function record(){
+ if(isSp(S))return spRecord();
  if(!S||!S.gid||!S.log||me<0||!['over','end'].includes(S.phase))return;
  const c=stats.counted||=[],add=k=>stats[k]=(stats[k]||0)+1;
  let g=c.find(x=>x.id==S.gid);if(!g){g={id:S.gid,n:0,end:false};c.push(g);if(c.length>20)c.shift()}
@@ -576,15 +967,17 @@ function record(){
  if(S.phase=='end'&&!g.end){g.end=true;add((S.champ??(S.score[0]>S.score[1]?0:1))==me%2?'wins':'losses')}
  set('stats',JSON.stringify(stats));
 }
-function recordHtml(){
- const n=k=>stats[k]||0;
- return`<section><h2>Your record</h2><div class="rec">${[['wins','Wins'],['losses','Losses'],['made','Bids made'],['set','Times set'],['moons','Moons made']].map(([k,l])=>`<div><b>${n(k)}</b>${l}</div>`).join('')}</div></section>`;
+function recordHtml(g){
+ const sp=g=='spades',from=sp?spStats:stats,n=k=>from[k]||0,games=n('wins')+n('losses');
+ return`<section class="card-${g}"><h2><i aria-hidden="true">${sp?SUITS[3]:BIRD}</i>${GAMES[g]}</h2>${games||n('made')||n('set')?`<p class="wl"><b>${n('wins')}</b> won <b>${n('losses')}</b> lost</p><dl>${[['made','Bids made'],['set','Times set'],sp?['nils','Nils made']:['moons','Moons made']].map(([k,l])=>`<div><dt>${l}</dt><dd>${n(k)}</dd></div>`).join('')}</dl>`:'<p>Finish a hand to start your record.</p>'}</section>`;
 }
 function scoreSheet(){
+ if(isSp(S))return spScores();
  const us=me%2,rows=(S.log||[]).map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.name)}</b> ${x.moon?'moon':x.bid}<small class="${x.made?'':'wentset'}">${x.made?'Made it':'Went set'}</small></td>${[us,1-us].map(t=>`<td>${x.score[t]}<small>${x.gain[t]<0?'−':'+'}${Math.abs(x.gain[t])}</small></td>`).join('')}</tr>`).join('');
  return`<div class="sheet scores" role="dialog" aria-label="Score history"><h2>Score history</h2>${rows?`<div class="scroll"><table><tr><th>Hand</th><th>Bid</th><th>Us</th><th>Them</th></tr>${rows}</table></div>`:'<p>No hands finished yet.</p>'}${S.code?`<p>Table code: <b>${esc(S.code.toUpperCase())}</b></p>`:''}<button class="big" data-scores="1">Close</button></div>`;
 }
 function summary(){
+ if(isSp(S))return spSummary();
  const us=me%2,b=S.bidder%2,made=S.moon?S.taken[b]==150:S.taken[b]>=S.bid,over=S.phase=='end';
  const nestPts=S.nest.reduce((n,c)=>n+pts(c),0);
  const head=over?((S.champ??(S.score[0]>S.score[1]?0:1))==us?'You win!':'They win'):made?'Bid made':who(S.bidder)+' went set';
@@ -594,45 +987,64 @@ function summary(){
 ${S.claimed!=null?`<div class="claimed" role="status"><strong>${who(S.claimed)}</strong>claimed the rest of the tricks</div>`:''}
 <div class="totals">${team(us,'Us')}${team(1-us,'Them')}</div>
 <p class="fine">${nestPts?`${S.nestTo==us?'We':'They'} got ${nestPts} points from the nest.`:''}</p>
-<div class="sumfoot">${me!=0?`<p>${away[0]?`Waiting for ${who(0)} to come back.`:'Waiting for the host.'}</p>`:over?'<button class="go big" id="rematch">Rematch</button>'+(S.code?'<button class="big" id="teams">Change teams</button>':''):'<button class="go big" id="next">Deal next hand</button>'}<button class="big" data-scores="1">Score history</button><button class="big" id="home">${over||S.code?'Leave game':'Save and leave'}</button></div></div>`;
+<div class="sumfoot">${!isHost()?`<p>${away[hostSeat()]?`${who(hostSeat())} is away. Finding a new host…`:'Waiting for the host.'}</p>`:over?'<button class="go big" id="rematch">Rematch</button>'+(S.code?'<button class="big" id="teams">Change teams</button>':''):'<button class="go big" id="next">Deal next hand</button>'}<button class="big" data-scores="1">Score history</button><button class="big" id="home">${over||S.code?'Leave game':'Save and leave'}</button></div></div>`;
+}
+const RK_HELP=`<p>Partners sit across from each other. Bid for the 6-card nest, discard 6 and name trump. The bid winner leads.</p><p>The gold D marks the dealer. The player after the dealer bids first. Tap the score to see every hand.</p><p>Shoot the moon: bid it, then take all 150 points to win the game. Miss any and your team loses the game.</p><p>Points: red 1 = 30, Rook = 20, 14s and 10s = 10, 5s = 5. There are 150 points a hand, and the first team to 500 wins.</p><p>The red 1 is the highest card and the Rook is second. Both are trump.</p>`;
+// The menu is a short home screen. Friends, record and rules each have their own.
+let page='home',editName=false;
+const pageTop=(title,tone)=>`<div class="pagetop"><button id="back" aria-label="Back to menu">‹</button><h1 class="${tone}">${title}</h1></div>${note?`<p class="note" role="status">${esc(note)}</p>`:''}`;
+const nameField=()=>`<label for="n">Your name</label><div class="join"><input id="n" placeholder="Enter your name" maxlength="14" autocomplete="off" value="${esc(name)}"><button id="saven">Save</button></div>`;
+const pickRow=(id,label,tone,opts,now)=>`<label class="pickrow"><span class="${tone}">${label}</span><select id="${id}">${Object.entries(opts).map(([k,v])=>`<option value="${k}" ${k==now?'selected':''}>${v}</option>`).join('')}</select></label>`;
+const openFriend=()=>friends.find(f=>openTables[f.id]);
+const friendHint=()=>{const f=openFriend();return f?`${esc(f.name)} has a table open`:''};
+function menuHtml(){
+ if(page=='friends')return pageTop('Play with friends','teal')+(name&&!editName?'':nameField())+
+  (lastTable()?`<button class="go big" id="rejoin">Rejoin table ${lastTable().code.toUpperCase()}</button>`:'')+
+  `<section><h2 class="gold">Host a table</h2><p>${GAMES[game]}${game=='spades'?', '+SP_MODES[spMode]:''}. Computers on ${LEVELS[level]}.</p><button class="go big" id="new">Start a table</button></section>
+<section><h2 class="teal">Join a table</h2><label for="code">Friend’s code</label><div class="join"><input id="code" class="code" placeholder="ABC234" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(codeIn)}"><button class="go" id="join">Join</button></div></section>
+<section><h2 class="rose">Friends list</h2><div id="friends">${friendsHtml()}</div></section>`;
+ if(page=='record')return pageTop('Your record','gold')+recordHtml('rooker')+recordHtml('spades')+'<p class="fine">Saved on this device only.</p>';
+ if(page=='help')return pageTop('How to play','rose')+`<div class="rules"><h2>${GAMES[game]}${game=='spades'?`<small>${SP_MODES[spMode]}</small>`:''}</h2>${game=='spades'?({five:SP_HELP5,six:SP_HELP6}[spMode]||SP_HELP):RK_HELP}</div>`;
+ const saved=savedGame(),rejoin=lastTable();
+ return`<div class="hero"><div class="fan"><b style="color:#c4283c">1</b><b class="rookface">${BIRD}</b><b style="color:#0b0b0d">${SUITS[3]}</b></div><h1>Rooker</h1></div>${note?`<p class="note" role="status">${esc(note)}</p>`:''}
+${name&&!editName?`<p class="hello">Playing as <b>${esc(name)}</b> <button id="edit">Change</button></p>`:nameField()}
+<div class="tiles">${Object.entries(GAMES).map(([k,v])=>`<button data-game="${k}" class="tile ${k==game?'on':''}" aria-pressed="${k==game}"><i class="${k}" aria-hidden="true">${k=='spades'?SUITS[3]:BIRD}</i>${v}</button>`).join('')}</div>
+<div class="picks">${game=='spades'?pickRow('mode','Mode','teal',SP_MODES,spMode):''}${pickRow('level','Computers','rose',LEVELS,level)}</div>
+${saved?'<button class="go big" id="resume">Resume your game</button>':''}<button class="${saved?'':'go '}big" id="solo">${saved?'New game':'Play the computer'}</button>
+<button class="big withfriends" id="tofriends">Play with friends<small id="openhint">${rejoin?'Rejoin your table':friendHint()}</small></button>
+<div class="links"><button id="torecord">Your record</button><button id="tohelp">How to play</button></div>`;
 }
 function render(){
+ if(!S||S.phase!='play'||S.turn!=me)lifted=null;
  cues();record();
  let h='';
  if(!S){
-  h=`<header><div class="fan"><b style="color:#c4283c">1</b><b class="rookface">${BIRD}</b><b style="color:#17794a">14</b></div><h1>Rooker</h1><p>A partnership trick-taking card game</p></header>${note?`<p class="note" role="status">${note}</p>`:''}
-<label for="n">Your name</label><input id="n" placeholder="Enter your name" maxlength="14" value="${esc(name)}">
-<label>Computer difficulty</label><div class="levels">${Object.entries(LEVELS).map(([k,v])=>`<button data-level="${k}" class="${k==level?'go':''}" aria-pressed="${k==level}">${v}</button>`).join('')}</div>
-${savedGame()?'<button class="go big" id="resume">Resume your game</button>':''}
-<button class="${savedGame()?'':'go '}big" id="solo">${savedGame()?'Start a new game against AI':'Play against AI'}</button>
-<section><h2>Play with friends</h2>${lastTable()?`<button class="go big" id="rejoin">Rejoin table ${lastTable().code.toUpperCase()}</button>`:''}<button class="big" id="new">Start a new table</button>
-<label for="code">Or join with a friend’s code</label><div class="join"><input id="code" class="code" placeholder="ABC234" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(codeIn)}"><button class="go" id="join">Join</button></div></section>
-${recordHtml()}
-<section><h2>Friends</h2><div id="friends">${friendsHtml()}</div></section>
-<details><summary>How to play</summary><p>Partners sit across from each other. Bid for the 6-card nest, discard 6 and name trump. The bid winner leads.</p><p>The gold D marks the dealer. The player after the dealer bids first. Tap the score to see every hand.</p><p>Shoot the moon: bid it, then take all 150 points to win the game. Miss any and your team loses the game.</p><p>Points: red 1 = 30, Rook = 20, 14s and 10s = 10, 5s = 5. There are 150 points a hand, and the first team to 500 wins.</p><p>The red 1 is the highest card and the Rook is second. Both are trump.</p></details>`;
+  h=menuHtml();
  }else if(S.phase=='lobby'){
-  const seat=(i,label)=>`<li class="${S.ids[i]?'in':''}"><span>${label}</span><b ${S.ids[i]&&i!=me?`data-who="${i}" role="button" tabindex="0"`:''}>${S.seats[i]?who(i)+(i==me?' (you)':''):AI[i]+' (AI)'}</b>${S.ids[i]&&i!=me?(friends.some(f=>f.id==S.ids[i])?'<em>Friend ✓</em>':`<button data-add="${i}">Add friend</button>`):''}${me==0&&i%2&&S.ids.slice(1).some(Boolean)?`<button class="go" data-partner="${i}" aria-label="Make ${who(i)} your partner">Make partner</button>`:''}</li>`;
-  h=`<h1>Your table</h1>${note?`<p class="note" role="status">${note}</p>`:''}<section class="share"><p>Friends join with this code</p><div class="bigcode">${esc(S.code.toUpperCase())}</div><button class="go" id="invite">Send invite link</button> <button id="copy">Copy code</button></section>
-<h2>Team A</h2><ul>${seat(0,'Host')}${seat(2,'Partner')}</ul><h2>Team B</h2><ul>${seat(1,'Player')}${seat(3,'Player')}</ul>
-${me==0&&S.ids.slice(1).some(Boolean)?'<p class="note">To change teams, tap Make partner. They trade places with your current partner.</p>':''}<p class="note">Computer difficulty: ${LEVELS[S.level]||'Hard'}</p>
-${me==0?'<button class="go big" id="start">Deal the cards</button>':'<p class="note">Waiting for the host to deal.</p>'}<button class="big" id="home">Leave table</button>`;
+  const seat=(i,label)=>`<li class="${S.ids[i]?'in':''}"><span>${label}</span><b ${S.ids[i]&&i!=me?`data-who="${i}" role="button" tabindex="0"`:''}>${S.seats[i]?who(i)+(i==me?' (you)':''):AI[i]+' (AI)'}</b>${S.ids[i]&&i!=me?(friends.some(f=>f.id==S.ids[i])?'<em>Friend ✓</em>':`<button data-add="${i}">Add friend</button>`):''}${isHost()&&!S.five&&i%(S.six?3:2)&&S.ids.slice(1).some(Boolean)?`<button class="go" data-partner="${i}" aria-label="Make ${who(i)} your partner">Make partner</button>`:''}</li>`;
+  h=`<h1>${GAMES[S.game]||'Rooker'} table</h1>${note?`<p class="note" role="status">${esc(note)}</p>`:''}<section class="share"><p>Friends join with this code</p><div class="bigcode">${esc(S.code.toUpperCase())}</div><button class="go" id="invite">Send invite link</button> <button id="copy">Copy code</button></section>
+${S.five?`<h2>Players</h2><ul>${S.ids.map((_,i)=>seat(i,i?'Player '+(i+1):'Host')).join('')}</ul>`:S.six?[0,1,2].map(t=>`<h2>Team ${'ABC'[t]}</h2><ul>${seat(t,t?'Player':'Host')}${seat(t+3,t?'Player':'Partner')}</ul>`).join(''):`<h2>Team A</h2><ul>${seat(0,'Host')}${seat(2,'Partner')}</ul><h2>Team B</h2><ul>${seat(1,'Player')}${seat(3,'Player')}</ul>`}
+${isHost()&&!S.five&&S.ids.slice(1).some(Boolean)?'<p class="note">To change teams, tap Make partner. They trade places with your current partner.</p>':''}${isSp(S)?`<p class="note">Mode: ${SP_MODES[S.five?'five':S.six?'six':S.low?'club':'standard']}</p>`:''}<p class="note">Computer difficulty: ${LEVELS[S.level]||'Hard'}</p>
+${isHost()?'<button class="go big" id="start">Deal the cards</button>':'<p class="note">Waiting for the host to deal.</p>'}<button class="big" id="home">Leave table</button>`;
+ }else if(isSp(S)){
+  if(S.phase!='over'&&S.phase!='end')h=spTable();
  }else{
   let mine=S.turn==me&&S.phase!='trick',ph=S.phase,now=Date.now();
   const rel=i=>(i-me+4)%4;
   const plate=i=>{
    const tag=ph=='bid'?(S.passed.includes(i)?'Pass':S.bids?.[i]||''):S.bidder==i?(S.moon?'Moon':'Bid '+S.bid):'';
-   const gone=me==0||i==0?away[i]:S.away?.[i];
+   const gone=away[i];
    return`<span class="pw"><span ${i!=me?`data-who="${i}" role="button" tabindex="0"`:''} class="plate ${i%2!=me%2?'foe':''} ${S.turn==i&&!['over','end','trick'].includes(ph)?'turn':''}"><i>${esc((S.seats[i]||AI[i])[0].toUpperCase())}</i>${who(i)}${gone?'<small>Away</small>':''}${tag?`<em class="${tag=='Pass'?'pass':''}">${tag}</em>`:''}</span>${S.dealer==i?'<u role="img" aria-label="Dealer">D</u>':''}</span>`};
   if(ph!='trick')sweptAt=0;else sweptAt||=now;
   for(let k in seen)if(!S.trick.some(x=>x.c==k))delete seen[k];
   let seats=[1,2,3].map(d=>{let i=(me+d)%4;return`<div class="seat s${d}">${plate(i)}<div class="backs">${'<i></i>'.repeat(S.hands[i].length)}</div></div>`}).join('');
   let played=S.trick.map(x=>{seen[x.c]??=now;let t=now-seen[x.c];const sweep=ph=='trick'?`<div class="sweep to${rel(winner(S).p)}" style="animation-delay:${2300-(now-sweptAt)}ms">`:'<div>';
    return`<div class="spot p${rel(x.p)} ${t<280?'fly':''}" style="animation-delay:-${t}ms">${sweep}${card(x.c,'tabindex="-1"')}</div></div>`}).join('');
-  let msg=ph=='over'||ph=='end'?S.result:ph=='trick'?who(winner(S).p)+' takes the trick':mine?(ph=='nest'?`Tap 6 cards to discard (${pick.length}/6), then name trump`:'Your turn'):me!=0&&away[0]?`Waiting for ${who(0)} to come back`:'Waiting for '+who(S.turn);
+  let msg=ph=='over'||ph=='end'?S.result:ph=='trick'?who(winner(S).p)+' takes the trick':mine?(ph=='nest'?`Tap 6 cards to discard (${pick.length}/6), then name trump`:'Your turn'):!isHost()&&away[hostSeat()]?`${who(hostSeat())} is away. Finding a new host…`:'Waiting for '+who(S.turn);
   if(ph=='end')msg+=` Team ${(S.champ??(S.score[0]>S.score[1]?0:1))?'B':'A'} wins!`;
   const us=me%2,them=1-us;
   msg=msg.replace(/Team ([AB])/g,(m,t)=>(t=='B'?1:0)==us?'Your team':'Their team');
-  h=`<div class="bar"><div class="score" data-scores="1" role="button" tabindex="0" aria-label="Score history"><div>Us<b>${S.score[us]}</b></div><div>Them<b>${S.score[them]}</b></div></div>${S.trump!=null?`<div class="trump t${S.trump}">Trump<b>${COL[S.trump]}</b></div>`:'<div class="trump none">Trump<b>–</b></div>'}<span class="tools"><button id="mute" aria-label="${muted?'Turn sound on':'Turn sound off'}">${muted?'🔇':'🔊'}</button><button id="home">Leave</button></span></div><div class="table">${seats}${played}${ph=='nest'&&mine?pileHtml():ph=='bid'||ph=='nest'?`<div class="high">${S.bidder==null?'Bidding opens at<b>75</b>':`${ph=='bid'?'High bid':'Winning bid'}<b>${S.moon?'Moon':S.bid}</b>${who(S.bidder)}`}</div>`:''}</div><div class="dock">${note?`<p role="status" class="say">${note}</p>`:''}<div class="say" role="status">${msg}</div>`;
+  h=`<div class="bar"><div class="score" data-scores="1" role="button" tabindex="0" aria-label="Score history"><div>Us<b>${S.score[us]}</b></div><div>Them<b>${S.score[them]}</b></div></div>${S.trump!=null?`<div class="trump t${S.trump}">Trump<b>${COL[S.trump]}</b></div>`:'<div class="trump none">Trump<b>–</b></div>'}<span class="tools"><button id="mute" aria-label="${muted?'Turn sound on':'Turn sound off'}">${muted?'🔇':'🔊'}</button><button id="home">Leave</button></span></div><div class="table">${seats}${played}${ph=='nest'&&mine?pileHtml():ph=='bid'||ph=='nest'?`<div class="high">${S.bidder==null?'Bidding opens at<b>75</b>':`${ph=='bid'?'High bid':'Winning bid'}<b>${S.moon?'Moon':S.bid}</b>${who(S.bidder)}`}</div>`:''}</div><div class="dock">${note?`<p role="status" class="say raised">${esc(note)}</p>`:''}<div class="say" role="status">${lifted!=null?'Tap the card again to play it':msg}</div>`;
   if(ph=='bid'&&mine){
    // Any amount from the next step up to 105 (or 20 above a high bid).
    const top=Math.min(150,Math.max(105,S.bid+20)),amounts=[];
@@ -641,7 +1053,7 @@ ${me==0?'<button class="go big" id="start">Deal the cards</button>':'<p class="n
   }
   if(ph=='nest'&&mine)h+=`<div class="row">${COL.map((c,i)=>`<button data-trump="${i}" ${pick.length==6?'':'disabled'}>${c}</button>`).join('')}</div>`;
   if(canClaim(S,me))h+=`<div class="row"><button class="go" id="claim">Claim the rest</button></div>`;
-  if(ph=='over'&&me==0)h+=`<div class="row"><button class="go" id="next">Deal next hand</button></div>`;
+  if(ph=='over'&&isHost())h+=`<div class="row"><button class="go" id="next">Deal next hand</button></div>`;
   let ok=ph=='play'&&mine?legal(S,me):ph=='nest'&&mine?S.hands[me]:[],n=S.hands[me].length;
   // Cards picked for discard leave the hand. A big hand is fanned in two rows.
   const shown=arrange(S.hands[me],S.trump).filter(c=>!(ph=='nest'&&pick.includes(c))),two=shown.length>9;
@@ -659,22 +1071,27 @@ ${me==0?'<button class="go big" id="start">Deal the cards</button>':'<p class="n
 }
 app.onclick=e=>{
  let b=e.target.closest('button,[data-who],[data-scores]');if(!b)return;let d=b.dataset;
+ if(S&&S.code&&slept()&&b.id!='home')return;
  if(!muted){try{audio||=new(window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}}
  if(b.id=='solo'){if(savedGame()&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to erase your saved game'}else solo()}
  else if(b.id=='resume'){const g=savedGame();if(g){leave();S=g;me=0;render()}}
  else if(b.id=='mute'){muted=!muted;set('muted',muted?'1':'0');render()}
- else if(b.id=='rematch'){S.score=[0,0];S.log=[];S.gid='';deal(S);save()}
+ else if(b.id=='rematch'){S.score=S.score.map(()=>0);S.log=[];S.gid='';deal(S);save()}
  else if(d.who!=null){showScores=false;tapped=+d.who;render()}
  else if(d.close){tapped=null;render()}
  else if(d.add!=null){const i=+d.add;if(S.ids[i]&&!friends.some(f=>f.id==S.ids[i])){friends.push({id:S.ids[i],name:S.seats[i]});saveFriends();render()}}
  else if(d.partner){
   // Trade seats with the host's partner. Only the host can, and only before the deal.
-  const i=+d.partner;if(me==0&&S.phase=='lobby'){for(const a of[S.ids,S.seats])[a[2],a[i]]=[a[i],a[2]];away={};watch={};save()}
+  const i=+d.partner,k=S.six?3:2;if(isHost()&&S.phase=='lobby'&&!S.five){for(const a of[S.ids,S.seats])[a[k],a[i]]=[a[i],a[k]];away={};watch={};save()}
  }
- else if(b.id=='teams'){if(me==0&&S.code&&S.phase=='end'){S.phase='lobby';S.score=[0,0];S.log=[];S.gid='';away={};watch={};save()}}
+ else if(b.id=='teams'){if(isHost()&&S.code&&S.phase=='end'){seatHost(me);S.phase='lobby';S.score=S.score.map(()=>0);S.log=[];S.gid='';save()}}
  else if(d.join)table(d.join);
  else if(d.drop!=null){if(b.dataset.sure){friends.splice(+d.drop,1);saveFriends();render()}else{b.dataset.sure=1;b.textContent='Remove?'}}
- else if(d.level){level=d.level;set('level',level);render()}
+ else if(d.game){game=d.game;set('game',game);render()}
+ else if(b.id=='back'){page='home';note='';editName=false;render();scrollTo(0,0)}
+ else if(b.id=='tofriends'||b.id=='torecord'||b.id=='tohelp'){page=b.id.slice(2);note='';editName=false;render();scrollTo(0,0)}
+ else if(b.id=='edit'){editName=true;render();const n=document.getElementById('n');n.focus();n.select()}
+ else if(b.id=='saven'){editName=false;note=name?'':'Enter your name first.';render()}
  else if(b.id=='new')table(Array.from({length:6},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.random()*31|0]).join(''),true);
  else if(b.id=='rejoin'){const t=lastTable();if(t)table(t.code)}
  else if(d.scores){showScores=!showScores;tapped=null;render()}
@@ -682,23 +1099,28 @@ app.onclick=e=>{
  else if(b.id=='start'||b.id=='next'){deal(S);save()}
  else if(b.id=='invite'){
   const link=location.origin+location.pathname+'?table='+S.code,copyIt=()=>navigator.clipboard.writeText(link).then(()=>{b.textContent='Link copied'},()=>{b.textContent='Use the code instead'});
-  if(navigator.share)navigator.share({title:'Rooker',text:'Join my Rooker table',url:link}).catch(e=>{if(e.name!='AbortError')copyIt()});
+  if(navigator.share)navigator.share({title:'Rooker',text:'Join my '+(GAMES[S.game]||'Rooker')+' table',url:link}).catch(e=>{if(e.name!='AbortError')copyIt()});
   else if(navigator.clipboard)copyIt();else b.textContent='Use the code instead';
  }
  else if(b.id=='copy'){const t=S.code.toUpperCase(),fail=()=>{b.textContent='Copy didn’t work. Read the code aloud.'};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied'},fail):fail()}
- else if(b.id=='home'){leave();render()}
+ else if(b.id=='home'){leave();page='home';render();scrollTo(0,0)}
  else if(b.id=='claim')move({claim:true});
  else if(b.id=='moon'){if(b.dataset.sure)move({moon:true});else{b.dataset.sure=1;b.textContent='Tap again: win or lose the game'}}
  else if(d.bid!=null)move({bid:+d.bid});
  else if(d.trump!=null)move({drop:pick,trump:+d.trump});
- else if(d.card){let c=+d.card;if(S.phase=='play')move({c});else{pick=pick.includes(c)?pick.filter(x=>x!=c):pick.length<6?[...pick,c]:pick;render()}}
+ else if(d.card){let c=+d.card;if(S.phase=='play'){if(lifted===c)move({c});else{lifted=c;liftedAt=Date.now();render()}}else{pick=pick.includes(c)?pick.filter(x=>x!=c):pick.length<6?[...pick,c]:pick;render()}}
 };
+app.onchange=e=>{
+ if(e.target.id=='mode'){spMode=e.target.value;set('sp-mode',spMode)}
+ else if(e.target.id=='level'){level=e.target.value;set('level',level)}
+};
+app.onkeydown=e=>{if(e.key=='Enter'){if(e.target.id=='n')document.getElementById('saven').click();else if(e.target.id=='code')document.getElementById('join').click()}};
 app.oninput=e=>{if(e.target.id=='code')codeIn=e.target.value;if(e.target.id=='n'){name=e.target.value.trim();set('name',name)}};
 // Opened from an invite: go straight to the table, or ask for a name first.
 const invited=new URLSearchParams(location.search).get('table');
 if(/^[a-z0-9]{6}$/i.test(invited||'')){
  codeIn=invited.toUpperCase();history.replaceState(null,'',location.pathname);
- if(name)table(invited.toLowerCase());else note='You’re invited! Enter your name, then tap Join.';
+ if(name)table(invited.toLowerCase());else{page='friends';note='You’re invited! Enter your name, then tap Join.'}
 }
 render();
 </script></body></html>
