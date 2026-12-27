@@ -153,6 +153,9 @@ main.playing{background:#0a0607}
 .score{cursor:pointer;justify-self:start;border:1px solid #d9ae5566;border-radius:12px;padding:2px 9px}
 .rec{display:grid;grid-template-columns:repeat(6,1fr);gap:12px 6px;margin-top:12px;text-align:center;font-size:13px}.rec div{grid-column:span 2}.rec div:nth-child(-n+2){grid-column:span 3}.rec b{display:block;font:900 26px/1.2 "Playfair Display",Georgia,serif;color:#e9c675;font-variant-numeric:lining-nums}
 .scores .scroll{max-height:45vh;overflow:auto;margin-top:8px}.scores table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.scores th{font-size:13px;color:#e9c675;padding:4px}.scores td{padding:7px 4px;border-top:1px solid #d9ae5533}.scores td:nth-child(2),.scores th:nth-child(2){text-align:left}.scores td small{display:block;font-size:12px;color:#cdbfa8}.scores td small.wentset{color:#ff8f7d;font-weight:700}
+/* The red 1 is white with a red number */
+.card.one,.playing button.card.one{background:#fff;color:#d00018;border:3px solid #d00018}
+li{flex-wrap:wrap}li b{margin-left:auto;overflow-wrap:anywhere}
 </style></head><body><main id="app"></main>
 <script>
 // Your Firebase Realtime Database address. This is the only setting.
@@ -487,7 +490,7 @@ function leave_keep(){let n=note;leave();note=n}
 
 function card(c,attr=''){
  const bird=c==CROW,n=bird?'🐦‍⬛':rank(c)==15?1:rank(c),label=bird?'Rook':COL[col(c)];
- return`<button class="card c${col(c)} ${pick.includes(c)?'sel':''}" ${attr} aria-label="${bird?'Rook':label+' '+n}"><span class="ix">${n}<small>${label}</small></span><span class="mid">${n}</span></button>`;
+ return`<button class="card c${col(c)} ${c==15?'one':''} ${pick.includes(c)?'sel':''}" ${attr} aria-label="${bird?'Rook':label+' '+n}"><span class="ix">${n}<small>${label}</small></span><span class="mid">${n}</span></button>`;
 }
 const who=i=>esc(S.seats[i]||AI[i]);
 const seen={};let sweptAt=0;let codeIn='';
@@ -586,7 +589,7 @@ function summary(){
 ${S.claimed!=null?`<div class="claimed" role="status"><strong>${who(S.claimed)}</strong>claimed the rest of the tricks</div>`:''}
 <div class="totals">${team(us,'Us')}${team(1-us,'Them')}</div>
 <p class="fine">${nestPts?`${S.nestTo==us?'We':'They'} got ${nestPts} points from the nest.`:''}</p>
-<div class="sumfoot">${me!=0?`<p>${away[0]?`Waiting for ${who(0)} to come back.`:'Waiting for the host.'}</p>`:over?'<button class="go big" id="rematch">Rematch</button>':'<button class="go big" id="next">Deal next hand</button>'}<button class="big" data-scores="1">Score history</button><button class="big" id="home">${over||S.code?'Leave game':'Save and leave'}</button></div></div>`;
+<div class="sumfoot">${me!=0?`<p>${away[0]?`Waiting for ${who(0)} to come back.`:'Waiting for the host.'}</p>`:over?'<button class="go big" id="rematch">Rematch</button>'+(S.code?'<button class="big" id="teams">Change teams</button>':''):'<button class="go big" id="next">Deal next hand</button>'}<button class="big" data-scores="1">Score history</button><button class="big" id="home">${over||S.code?'Leave game':'Save and leave'}</button></div></div>`;
 }
 function render(){
  cues();record();
@@ -603,10 +606,10 @@ ${recordHtml()}
 <section><h2>Friends</h2><div id="friends">${friendsHtml()}</div></section>
 <details><summary>How to play</summary><p>Partners sit across from each other. Bid for the 6-card nest, discard 6 and name trump. The bid winner leads.</p><p>The gold D marks the dealer. The player after the dealer bids first. Tap the score to see every hand.</p><p>Shoot the moon: bid it, then take all 150 points to win the game. Miss any and your team loses the game.</p><p>Points: red 1 = 30, Rook = 20, 14s and 10s = 10, 5s = 5. There are 150 points a hand, and the first team to 500 wins.</p><p>The red 1 is the highest card and the Rook is second. Both are trump.</p></details>`;
  }else if(S.phase=='lobby'){
-  const seat=(i,label)=>`<li class="${S.ids[i]?'in':''}"><span>${label}</span><b ${S.ids[i]&&i!=me?`data-who="${i}" role="button" tabindex="0"`:''}>${S.seats[i]?who(i)+(i==me?' (you)':''):AI[i]+' (AI)'}</b>${S.ids[i]&&i!=me?(friends.some(f=>f.id==S.ids[i])?'<em>Friend ✓</em>':`<button class="go" data-add="${i}">Add friend</button>`):''}</li>`;
+  const seat=(i,label)=>`<li class="${S.ids[i]?'in':''}"><span>${label}</span><b ${S.ids[i]&&i!=me?`data-who="${i}" role="button" tabindex="0"`:''}>${S.seats[i]?who(i)+(i==me?' (you)':''):AI[i]+' (AI)'}</b>${S.ids[i]&&i!=me?(friends.some(f=>f.id==S.ids[i])?'<em>Friend ✓</em>':`<button data-add="${i}">Add friend</button>`):''}${me==0&&i%2&&S.ids.slice(1).some(Boolean)?`<button class="go" data-partner="${i}" aria-label="Make ${who(i)} your partner">Make partner</button>`:''}</li>`;
   h=`<h1>Your table</h1>${note?`<p class="note" role="status">${note}</p>`:''}<section class="share"><p>Friends join with this code</p><div class="bigcode">${esc(S.code.toUpperCase())}</div><button class="go" id="invite">Send invite link</button> <button id="copy">Copy code</button></section>
 <h2>Team A</h2><ul>${seat(0,'Host')}${seat(2,'Partner')}</ul><h2>Team B</h2><ul>${seat(1,'Player')}${seat(3,'Player')}</ul>
-<p class="note">Computer difficulty: ${LEVELS[S.level]||'Hard'}</p>
+${me==0&&S.ids.slice(1).some(Boolean)?'<p class="note">To change teams, tap Make partner. They trade places with your current partner.</p>':''}<p class="note">Computer difficulty: ${LEVELS[S.level]||'Hard'}</p>
 ${me==0?'<button class="go big" id="start">Deal the cards</button>':'<p class="note">Waiting for the host to deal.</p>'}<button class="big" id="home">Leave table</button>`;
  }else{
   let mine=S.turn==me&&S.phase!='trick',ph=S.phase,now=Date.now();
@@ -659,6 +662,11 @@ app.onclick=e=>{
  else if(d.who!=null){showScores=false;tapped=+d.who;render()}
  else if(d.close){tapped=null;render()}
  else if(d.add!=null){const i=+d.add;if(S.ids[i]&&!friends.some(f=>f.id==S.ids[i])){friends.push({id:S.ids[i],name:S.seats[i]});saveFriends();render()}}
+ else if(d.partner){
+  // Trade seats with the host's partner. Only the host can, and only before the deal.
+  const i=+d.partner;if(me==0&&S.phase=='lobby'){for(const a of[S.ids,S.seats])[a[2],a[i]]=[a[i],a[2]];away={};watch={};save()}
+ }
+ else if(b.id=='teams'){if(me==0&&S.code&&S.phase=='end'){S.phase='lobby';S.score=[0,0];S.log=[];S.gid='';away={};watch={};save()}}
  else if(d.join)table(d.join);
  else if(d.drop!=null){if(b.dataset.sure){friends.splice(+d.drop,1);saveFriends();render()}else{b.dataset.sure=1;b.textContent='Remove?'}}
  else if(d.level){level=d.level;set('level',level);render()}
